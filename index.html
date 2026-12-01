@@ -28,6 +28,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F2247">
+<!-- Ikon skrin utama (fail di GitHub: kmb-digital.github.io/jss/) -->
+<link rel="manifest" href="https://kmb-digital.github.io/jss/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="https://kmb-digital.github.io/jss/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://kmb-digital.github.io/jss/icon-192.png">
+<link rel="apple-touch-icon" href="https://kmb-digital.github.io/jss/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="JEJAK JSS">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -472,6 +479,11 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
 .gj-res b{color:var(--ink)}
 .aksesbar{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
 .aksesbar .grow{flex:1 1 280px}
+#aptSheet .aptf{display:grid;gap:6px}
+#aptSheet .aptf .lbl{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+#aptSheet .aptf .lbl span{flex:1}
+#aptSheet textarea{width:100%;min-height:64px;font:inherit;font-size:14px;line-height:1.5;resize:vertical}
+#aptSheet .aptf.one textarea{min-height:0;height:44px}
 #pinSheet input[type=password]{max-width:220px;letter-spacing:.2em}
 .pinlink{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-top:-6px}
 .pinlink .link{padding:2px 0}
@@ -616,6 +628,50 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
   .foot{order:3;padding:0 max(16px, env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
   .mepill{flex:1 1 auto;max-width:100%}
 }
+/* ---- Telefon: gaya app (bar atas navy, menu bawah, butang +) ---- */
+.bnav,.fab{display:none}
+.more-list{display:flex;flex-direction:column;gap:4px}
+.more-list button{appearance:none;display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:10px 12px;border:0;border-radius:12px;background:none;font-size:15px;font-weight:600;color:var(--ink);text-align:left}
+.more-list button:hover,.more-list button[aria-current="page"]{background:var(--ivory)}
+.more-list button svg{flex:none;width:22px;height:22px;color:var(--navy)}
+.more-list button[aria-current="page"]{color:var(--crimson)}
+.more-list button[aria-current="page"] svg{color:var(--crimson)}
+.more-list hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.more-list .sub{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted)}
+@media (max-width:820px){
+  .side{display:none}
+  .top{position:sticky;top:0;z-index:20;flex-wrap:nowrap;gap:10px;background:linear-gradient(180deg,#12285A,#0C1B3D);border-bottom:0;box-shadow:0 6px 18px -10px rgba(10,20,44,.6);
+    padding:max(10px, env(safe-area-inset-top,0px)) max(14px, env(safe-area-inset-right,0px)) 10px max(14px, env(safe-area-inset-left,0px))}
+  .top .org{flex:1 1 auto;gap:10px}
+  .top .crest{height:40px;width:40px;padding:3px;border-radius:11px;background:#fff;object-fit:contain;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .top .org-name{color:#A9B8D6;font-size:11.5px}
+  .top .org-dept{color:#fff;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .org-text{min-width:0}
+  .topright{width:auto;flex:0 1 auto;flex-wrap:nowrap;justify-content:flex-end;gap:8px;min-width:0}
+  .top .mepill{flex:0 1 auto;max-width:42vw;min-height:36px;padding:4px 12px 4px 5px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+  .top .mepill.empty{border-style:dashed;color:#DCE5F5}
+  .top .mepill svg{background:rgba(255,255,255,.16);color:#fff}
+  .top .mepill:not(.empty) svg{background:var(--crimson-lt);color:#fff}
+  .top .mepill span{display:none}
+  .top .mepill::after{content:attr(data-short);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .heading [data-act="new"]{display:none}
+  .top .pill.admin{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:24;box-shadow:0 6px 16px -6px rgba(10,20,44,.5)}
+  .content{padding-bottom:28px}
+  .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:5px max(6px, env(safe-area-inset-right,0px)) max(6px, env(safe-area-inset-bottom,0px)) max(6px, env(safe-area-inset-left,0px))}
+  .bnav button{appearance:none;position:relative;flex:1 1 0;min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;border-radius:10px;font-size:11px;font-weight:700;color:var(--muted)}
+  .bnav button svg{width:23px;height:23px;stroke-width:1.8}
+  .bnav button[aria-current="page"]{color:var(--crimson)}
+  .bnav .bb{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--crimson-lt);color:#fff;font-size:10.5px;font-weight:800;line-height:18px;border:2px solid #fff;box-sizing:content-box}
+  .fab{display:grid;place-items:center;position:fixed;right:max(16px, env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:26;width:56px;height:56px;border:0;border-radius:18px;background:var(--crimson);color:#fff;box-shadow:0 10px 24px -8px rgba(179,34,43,.8)}
+  .fab svg{width:26px;height:26px}
+  .toast{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+  body.no-fab .toast{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  body.no-fab .fab{display:none}
+}
+@media print{.bnav,.fab{display:none!important}}
+body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:none!important}
 </style>
 </head>
 <body>
@@ -692,6 +748,14 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
       <button type="button" class="link" data-act="refresh" id="refreshLink">Muat semula</button>
       <button type="button" class="link" data-act="openAdmin" id="adminLink">Mod penyelaras</button>
     </footer>
+  </div>
+</div>
+<nav class="bnav" id="bnav" aria-label="Menu"></nav>
+<button type="button" class="fab" id="fab" data-act="go" data-page="form" aria-label="Rekod baharu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="sheet-backdrop" id="moreSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Menu lain">
+    <div class="more-list" id="moreBody"></div>
+    <div class="actions"><button type="button" class="link" data-act="closeMore">Tutup</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -822,6 +886,21 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
       <button type="button" class="link" data-act="closeGaji">Tutup</button>
     </div>
   </form>
+</div>
+
+<div class="sheet-backdrop" id="aptSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="aptTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="aptTitle">Borang Anugerah Pekerja Terbaik</h2>
+        <div class="sub" id="aptSub"></div>
+      </div>
+    </div>
+    <div class="stack" id="aptBody" style="gap:14px"></div>
+    <div class="actions">
+      <button type="button" class="link" data-act="closeApt">Tutup</button>
+    </div>
+  </div>
 </div>
 
 <div class="sheet-backdrop" id="pinSheet" hidden>
@@ -1217,7 +1296,7 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     TGS = ((d && d.tugasan) || []).filter(function (x) { return x && typeof x.id === 'string' && TTYPES[x.type] && x.title && (x.type !== 'TUGASAN' || ISO.test(x.due || '')); }).map(function (x) {
       return { id: x.id, type: x.type, title: str(x.title), detail: str(x.detail), link: /^https?:\/\//i.test(str(x.link)) ? x.link : '',
         due: ISO.test(x.due || '') ? x.due : '', time: /^\d{2}:\d{2}$/.test(x.time || '') ? x.time : '', closed: x.closed && x.closed.at ? { at: str(x.closed.at), by: str(x.closed.by) } : null, target: str(x.target) || 'SEMUA', people: Array.isArray(x.people) ? x.people.map(str).filter(Boolean) : [],
-        by: str(x.by), fileName: str(x.fileName), fileId: str(x.fileId), created: str(x.created) };
+        by: str(x.by), entry: str(x.entry), fileName: str(x.fileName), fileId: str(x.fileId), created: str(x.created) };
     });
     SIAP = {};
     ((d && d.siap) || []).forEach(function (x) { if (x && x.id && x.name) (SIAP[x.id] = SIAP[x.id] || {})[x.name] = str(x.at); });
@@ -1278,10 +1357,17 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     render();
   }
   function setSync(t) { $('#syncLabel').textContent = t; }
+  // Nama pendek untuk bar atas telefon: perkataan pertama selepas gelaran.
+  function shortName(n) {
+    var w = String(n || '').split(/\s+/).filter(Boolean), skip = /^(DR|DR\.|HJ|HJH|HAJI|HAJAH|TS|PN|EN|PROF|IR|USTAZ|USTAZAH|CIK|PUAN|ENCIK)$/i;
+    while (w.length > 1 && skip.test(w[0])) w.shift();
+    return w[0] || n;
+  }
   function updateChrome() {
     var p = $('#mePill');
     p.classList.toggle('empty', !S.me);
     p.querySelector('span').textContent = S.me || 'Pilih nama anda';
+    p.dataset.short = S.me ? shortName(S.me) : 'Pilih nama';
     p.setAttribute('aria-label', S.me ? 'Nama anda: ' + S.me + '. Tekan untuk tukar.' : 'Pilih nama anda');
     $('#adminPill').hidden = !S.admin;
     $('#adminLink').hidden = S.admin;
@@ -1290,7 +1376,7 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
 
   // ---------- PIN
   function showGate(msg) {
-    ['#share', '#pdfSheet', '#whoSheet', '#adminSheet', '#catSheet', '#gajiSheet', '#tgSheet', '#pinSheet'].forEach(function (s) { $(s).hidden = true; });
+    ['#share', '#pdfSheet', '#whoSheet', '#adminSheet', '#catSheet', '#gajiSheet', '#tgSheet', '#pinSheet', '#aptSheet', '#moreSheet'].forEach(function (s) { $(s).hidden = true; });
     $('.app').inert = true;
     $('#gate').hidden = false;
     gateError(msg || '');
@@ -1851,6 +1937,78 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
       S.gajiErr = message(c); render();
     });
   }
+  // Borang Anugerah Pekerja Terbaik (APT): teks sedia salin daripada Aktiviti Individu bagi satu bulan.
+  function aptDate(d) { var p = d.split('-').map(Number); return p[2] + ' ' + MON3[p[1] - 1] + ' ' + p[0]; }
+  function aptRange(x) {
+    if (x.start === x.end) return aptDate(x.start);
+    var A = x.start.split('-').map(Number), B = x.end.split('-').map(Number);
+    return A[1] === B[1] && A[0] === B[0] ? A[2] + '-' + B[2] + ' ' + MON3[B[1] - 1] + ' ' + B[0] : aptDate(x.start) + ' - ' + aptDate(x.end);
+  }
+  function aptText(who, per) {
+    var s = catSummary(who, per), q2 = [], q3 = [];
+    s.ctn.forEach(function (c) {
+      var bits = [];
+      if (c.level) bits.push('Peringkat ' + c.level);
+      if (c.date) bits.push(aptDate(c.date));
+      if (c.count !== '' && c.count != null) bits.push(c.count + (c.type === 'KURSUS' ? ' jam' : ' pelajar'));
+      q2.push(c.title + (c.role ? ' – sebagai ' + c.role : '') + (bits.length ? ' (' + bits.join(', ') + ')' : ''));
+      var k = [c.result, c.detail].filter(function (x) { return x; }).map(function (x) { return String(x).replace(/[.\s]+$/, ''); }).join('. ');
+      if (k) q3.push(c.title + ' – ' + k);
+    });
+    s.jk.concat(s.ber).forEach(function (g) {
+      var nota = notaOf(g.id, per), duty = (g.duties || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      q2.push(g.title + (g.role ? ' – sebagai ' + g.role : '') + (g.level ? ' (Peringkat ' + g.level + ')' : '') + (duty.length ? '. Tugas: ' + duty.join('; ') : ''));
+      if (nota) q3.push(g.title + ' – ' + nota);
+    });
+    s.tugas.forEach(function (x) {
+      q2.push('Tugas rasmi: ' + (x.activity || x.sub) + ' (' + aptRange(x) + (x.place ? ', ' + x.place : '') + ')');
+    });
+    var tot = [];
+    if (s.students) tot.push(s.students + ' pelajar terlibat');
+    if (s.hours) tot.push(s.hours + ' jam kursus');
+    if (s.level) tot.push('peringkat tertinggi ' + s.level);
+    var num = function (a) { return a.map(function (x, i) { return (i + 1) + '. ' + x.replace(/[.\s]+$/, '') + '.'; }).join('\n'); };
+    var imp = num(q3);
+    if (imp && tot.length) imp += '\nSecara keseluruhan bulan ini: ' + tot.join(', ') + '.';
+    return { name: who, month: MONTHS[Number(per.slice(5, 7)) - 1].toUpperCase(), q2: num(q2), q3: imp };
+  }
+  var aptReturn = null;
+  function openApt() {
+    var who = catWho(), per = S.catPeriod;
+    if (!who || who === 'ALL' || per.charAt(0) === 'Y') return;
+    var t = aptText(who, per);
+    $('#aptSub').textContent = who + ' · ' + monthLabel(per) + '. Semak dan ubah jika perlu, kemudian tekan Salin dan tampal dalam borang.';
+    var f = function (id, label, val, one, ph) {
+      return '<div class="aptf' + (one ? ' one' : '') + '"><div class="lbl"><span>' + esc(label) + '</span><button type="button" class="btn" data-act="aptCopy" data-val="' + id + '">Salin</button></div>' +
+        '<textarea id="apt-' + id + '" aria-label="' + esc(label) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + ' rows="' + (one ? 1 : Math.min(14, Math.max(3, val.split('\n').reduce(function (n, l) { return n + Math.ceil((l.length || 1) / 42); }, 0)))) + '">' + esc(val) + '</textarea></div>';
+    };
+    var empty = !t.q2;
+    $('#aptBody').innerHTML =
+      (empty ? '<div class="note">Tiada catatan, jawatankuasa atau tugas rasmi untuk ' + esc(monthLabel(per)) + '. Tambah catatan dahulu, atau tulis terus di bawah.</div>' : '') +
+      f('nama', 'Nama penuh', t.name, true) +
+      f('bulan', 'Soalan 1: Pencalonan untuk BULAN', t.month, true) +
+      f('q2', 'Soalan 2: Peranan atau sumbangan', t.q2, false, 'Senaraikan peranan atau sumbangan bulan ini.') +
+      f('q3', 'Soalan 3: Impak kepada unit, jabatan atau organisasi', t.q3, false, 'Belum ada maklumat kesan. Isi ruang "Keputusan / kesan" dalam catatan atau nota bulanan jawatankuasa, atau tulis di sini.') +
+      '<p class="hint" style="margin:0">No gaji, jabatan dan tempoh perkhidmatan diisi sendiri dalam borang. Soalan 3 diambil daripada ruang <b>Keputusan / kesan</b> dan <b>Butiran</b> setiap catatan, serta nota bulanan jawatankuasa dan sumbangan berterusan.</p>';
+    aptReturn = document.activeElement;
+    $('#aptSheet').hidden = false;
+    var b = document.querySelector('#aptBody [data-act="aptCopy"]'); if (b) b.focus({ preventScroll: true });
+  }
+  function closeApt() {
+    $('#aptSheet').hidden = true; $('#aptBody').innerHTML = '';
+    if (aptReturn && document.body.contains(aptReturn)) aptReturn.focus();
+    aptReturn = null;
+  }
+  function aptCopy(id, btn) {
+    var ta = $('#apt-' + id); if (!ta) return;
+    var v = ta.value.trim();
+    if (!v) { toast('Ruang ini kosong'); return; }
+    copyText(v, function (ok) {
+      if (ok) { toast('Disalin. Tampal dalam borang.'); if (btn) { btn.textContent = 'Disalin ✓'; setTimeout(function () { if (btn.isConnected) btn.textContent = 'Salin'; }, 1800); } }
+      else { ta.focus(); ta.select(); toast('Tekan lama dan pilih Salin'); }
+    });
+  }
+
   // PIN peribadi (pilihan): guru menggantikan nombor gaji dengan PIN sendiri untuk membuka data peribadi.
   function pinLinkRow() {
     if (S.admin || !S.me || !peribadiBuka()) return '';
@@ -2143,6 +2301,7 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     var canAdd = !!who && who !== 'ALL';
     var actions = '<div class="actions">' +
       (who ? '<button type="button" class="btn share" data-act="catPdf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>' + (who === 'ALL' ? 'PDF jabatan' : 'Muat turun PDF') + '</span></button>' : '') +
+      (canAdd && !r.year ? '<button type="button" class="btn" data-act="openApt">Isi borang APT</button>' : '') +
       (canAdd ? '<button type="button" class="btn primary" data-act="catNew" data-val="PERTANDINGAN">+ Tambah catatan</button>' : '') + '</div>';
     var names = STAFF.slice();
     if (S.me && names.indexOf(S.me) >= 0) names = [S.me].concat(names.filter(function (n) { return n !== S.me; }));
@@ -2473,7 +2632,9 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
   }
   function tgMine(t) { return t.type === 'TUGASAN' && !!S.me && tgFor(t).indexOf(S.me) >= 0; }
   function tgDone(t, n) { return !!(SIAP[t.id] && SIAP[t.id][n || S.me]); }
-  function tgCan(t) { return S.admin || (!!S.me && t.by === S.me); }
+  // Boleh urus: penyelaras, nama yang tertera sebagai pengongsi, atau orang yang memasukkannya ke app.
+  function tgCan(t) { return S.admin || (!!S.me && (t.by === S.me || t.entry === S.me)); }
+  function tgByLbl(t) { return 'Oleh ' + t.by + (t.entry && t.entry !== t.by ? ' · dimasukkan oleh ' + t.entry : ''); }
   function byDue(a, b) { return a.due !== b.due ? (a.due < b.due ? -1 : 1) : (a.time || '99') < (b.time || '99') ? -1 : (a.time || '99') > (b.time || '99') ? 1 : 0; }
   // Selesai: semua yang terlibat sudah tanda siap, atau ditandakan selesai oleh penyelaras / pengirim.
   function tgAllDone(t) { var w = tgFor(t); return !!w.length && w.every(function (n) { return tgDone(t, n); }); }
@@ -2555,7 +2716,7 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
       ' aria-label="' + esc((done ? 'Batal tanda siap: ' : 'Tanda siap: ') + t.title) + '"><i aria-hidden="true"></i>' + (S.tgDoneBusy === t.id ? '…' : done ? 'Siap' : 'Tanda siap') + '</button>' : '';
     var canClose = tgCan(t) && t.type === 'TUGASAN' && !tgAllDone(t);
     var body = open ? '<div class="tg-body">' +
-        '<div class="meta"><span>Tarikh akhir: ' + esc(dueLbl(t)) + '</span><span>Untuk: ' + esc(tgTargetLbl(t)) + '</span><span>Oleh ' + esc(t.by) + '</span>' +
+        '<div class="meta"><span>Tarikh akhir: ' + esc(dueLbl(t)) + '</span><span>Untuk: ' + esc(tgTargetLbl(t)) + '</span><span>' + esc(tgByLbl(t)) + '</span>' +
           (t.closed ? '<span>Ditandakan selesai oleh ' + esc(t.closed.by) + ', ' + esc(shortDate(t.closed.at.slice(0, 10))) + '</span>' : '') + '</div>' +
         (t.detail ? '<div class="detail">' + esc(t.detail) + '</div>' : '') + tgAttach(t) + tgProg(t) +
         '<div class="tg-acts"><button type="button" class="link" data-act="tgWa" data-id="' + esc(t.id) + '">Peringatan WhatsApp</button>' +
@@ -2584,7 +2745,7 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
   function linkRow(t) {
     var f = t.type === 'FAIL';
     return '<div class="tgr" data-tg="' + esc(t.id) + '"><div class="tg-ico' + (f ? ' f' : '') + '">' + (f ? FILE_SVG : LINK_SVG) + '</div>' +
-      '<div class="cm"><b>' + esc(t.title) + '</b><div class="meta"><span class="tag k-' + (f ? 'PERTANDINGAN_GURU' : 'KURSUS') + '">' + esc(TTYPES[t.type].label) + '</span><span>Untuk: ' + esc(tgTargetLbl(t)) + '</span><span>Oleh ' + esc(t.by) + '</span>' + (t.created ? '<span>' + esc(shortDate(t.created.slice(0, 10))) + '</span>' : '') + '</div>' +
+      '<div class="cm"><b>' + esc(t.title) + '</b><div class="meta"><span class="tag k-' + (f ? 'PERTANDINGAN_GURU' : 'KURSUS') + '">' + esc(TTYPES[t.type].label) + '</span><span>Untuk: ' + esc(tgTargetLbl(t)) + '</span><span>' + esc(tgByLbl(t)) + '</span>' + (t.created ? '<span>' + esc(shortDate(t.created.slice(0, 10))) + '</span>' : '') + '</div>' +
         (t.detail ? '<div class="detail">' + esc(t.detail) + '</div>' : '') + tgAttach(t) + '</div>' +
       '<div class="acts"><div class="row"><button type="button" class="link" data-act="tgWa" data-id="' + esc(t.id) + '">Kongsi</button></div>' + tgEditBtns(t) + '</div>' +
       (S.tgConfirm === t.id ? tgConfirmBar(t) : '') + '</div>';
@@ -2689,7 +2850,8 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
   }
   var tgReturn = null;
   function tfBase(type) {
-    return { id: '', type: TTYPES[type] ? type : 'TUGASAN', title: '', detail: '', link: '', due: '', time: '', target: 'SEMUA', mode: 'SEMUA', people: [], q: '', file: null, fileName: '', fileId: '', removeFile: false };
+    return { id: '', type: TTYPES[type] ? type : 'TUGASAN', title: '', detail: '', link: '', due: '', time: '', target: 'SEMUA', mode: 'SEMUA', people: [], q: '', file: null, fileName: '', fileId: '', removeFile: false,
+      by: S.me || '', byOther: '' };
   }
   function openTg(type, id) {
     var f;
@@ -2697,7 +2859,8 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
       var t = TGS.filter(function (x) { return x.id === id; })[0];
       if (!t) return;
       if (!tgCan(t)) { toast(message('BUKAN_PEMILIK')); return; }
-      f = Object.assign(tfBase(t.type), { id: t.id, title: t.title, detail: t.detail, link: t.fileId ? '' : t.link, due: t.due, time: t.time, target: t.target, mode: t.target === 'SEMUA' ? 'SEMUA' : t.target === 'PILIHAN' ? 'NAMA' : 'UNIT', people: t.people.slice(), q: '', fileName: t.fileName, fileId: t.fileId });
+      f = Object.assign(tfBase(t.type), { id: t.id, title: t.title, detail: t.detail, link: t.fileId ? '' : t.link, due: t.due, time: t.time, target: t.target, mode: t.target === 'SEMUA' ? 'SEMUA' : t.target === 'PILIHAN' ? 'NAMA' : 'UNIT', people: t.people.slice(), q: '', fileName: t.fileName, fileId: t.fileId,
+        by: STAFF.indexOf(t.by) >= 0 ? t.by : (t.by === 'PENYELARAS' && !S.me) ? '' : '__LAIN', byOther: STAFF.indexOf(t.by) >= 0 || (t.by === 'PENYELARAS' && !S.me) ? '' : t.by });
     } else {
       if (!S.me && !S.admin) { toast('Pilih nama anda dahulu.'); openWho(); return; }
       f = tfBase(type);
@@ -2725,6 +2888,15 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     if (kinds.length) h += '<div class="field"><span class="flabel">Jenis</span><div class="seg">' + kinds.map(function (k) { return choice('tf-type-' + k, 'tfType', k, TTYPES[k].label, t === k); }).join('') + '</div><span class="hint">' + esc(TTYPES[t].hint) + '</span></div>';
     var tl = t === 'TUGASAN' ? ['Tugasan *', 'Contoh: Hantar RPH minggu 47'] : t === 'PERINGATAN' ? ['Peringatan *', 'Contoh: Isi cuti dalam JEJAK sebelum 9 pagi'] : t === 'PAUTAN' ? ['Nama pautan *', 'Contoh: Borang tuntutan perjalanan'] : ['Nama fail *', 'Contoh: Templat laporan program'];
     h += '<div class="field"><label for="tf-title">' + esc(tl[0]) + '</label><input id="tf-title" type="text" maxlength="150" data-tf="title" value="' + esc(f.title) + '" placeholder="' + esc(tl[1]) + '"></div>';
+    h += '<div class="field"><label for="tf-by">Dikongsi oleh</label><select id="tf-by" data-k="tf-by">' +
+      (!S.me ? '<option value=""' + (f.by === '' ? ' selected' : '') + '>PENYELARAS</option>' : '') +
+      UNITS.map(function (u) {
+        var ns = STAFF.filter(function (n) { return STAFF_UNITS[n] === u; });
+        return ns.length ? '<optgroup label="' + esc(u) + '">' + ns.map(function (n) { return '<option value="' + esc(n) + '"' + (f.by === n ? ' selected' : '') + '>' + esc(n) + (n === S.me ? ' (saya)' : '') + '</option>'; }).join('') + '</optgroup>' : '';
+      }).join('') +
+      '<option value="__LAIN"' + (f.by === '__LAIN' ? ' selected' : '') + '>Lain-lain (taip nama)</option></select>' +
+      (f.by === '__LAIN' ? '<input id="tf-byother" type="text" maxlength="80" data-tf="byOther" value="' + esc(f.byOther) + '" placeholder="Contoh: KETUA JABATAN, PENGETUA" aria-label="Nama pengongsi">' : '') +
+      '<span class="hint">Pilih orang yang asalnya berkongsi dalam WhatsApp. Anda tetap boleh mengemas kini atau memadamnya kemudian.</span></div>';
     if (t === 'PERINGATAN') {
       h += '<div class="field"><label for="tf-due">Papar sehingga (pilihan)</label><input id="tf-due" type="date" data-tf="due" value="' + esc(f.due) + '"><span class="hint">Kosongkan untuk peringatan tetap. Selepas tarikh ini, peringatan dipindahkan ke tab Selesai.</span></div>';
     }
@@ -2755,7 +2927,8 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     var ll = t === 'PAUTAN' ? 'Pautan *' : t === 'FAIL' ? (hasFile ? 'Atau tampal pautan lain' : 'Atau tampal pautan fail (jika fail sudah ada dalam Drive)') : 'Pautan (pilihan)';
     h += '<div class="field"><label for="tf-link">' + esc(ll) + '</label><input id="tf-link" type="text" inputmode="url" maxlength="300" data-tf="link" value="' + esc(f.link) + '" placeholder="https://…"></div>';
     $('#tgTitle').textContent = (editing ? 'Kemas kini ' : 'Tambah ') + TTYPES[t].label.toLowerCase();
-    $('#tgSub').textContent = editing ? 'Dikongsi oleh ' + (TGS.filter(function (x) { return x.id === f.id; })[0] || {}).by : 'Dikongsi atas nama ' + (S.me || 'penyelaras') + '. Semua staf jabatan boleh melihatnya.';
+    var cur = editing ? (TGS.filter(function (x) { return x.id === f.id; })[0] || {}) : null;
+    $('#tgSub').textContent = editing ? 'Dimasukkan oleh ' + (cur.entry || cur.by || '-') + '. Semua staf jabatan boleh melihatnya.' : 'Semua staf jabatan boleh melihatnya.';
     $('#tgBody').innerHTML = h;
     $('#tgBtn').disabled = S.tgBusy;
     $('#tgBtn').textContent = S.tgBusy ? (f.file ? 'Memuat naik…' : 'Menyimpan…') : (editing ? 'Simpan perubahan' : 'Simpan');
@@ -2783,6 +2956,7 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     if (c) c.innerHTML = pickCount(S.tf);
   }
   function tfValidate(f) {
+    if (f.by === '__LAIN' && !String(f.byOther || '').trim()) return 'Taip nama orang yang berkongsi.';
     if (f.mode === 'UNIT' && UNITS.indexOf(f.target) < 0) return 'Pilih unit.';
     if (f.mode === 'NAMA' && !f.people.length) return 'Pilih sekurang-kurangnya satu nama.';
     if (!f.title.trim()) return f.type === 'TUGASAN' ? 'Isi nama tugasan.' : f.type === 'PERINGATAN' ? 'Isi peringatan.' : f.type === 'PAUTAN' ? 'Isi nama pautan.' : 'Isi nama fail.';
@@ -2804,7 +2978,8 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     S.tgBusy = true; tgError(''); renderTg();
     var send = function (file) {
       var obj = { id: f.id, type: f.type, title: f.title.trim(), detail: f.detail, link: f.link.trim(), due: f.type === 'TUGASAN' || f.type === 'PERINGATAN' ? f.due : '', time: f.type === 'TUGASAN' ? f.time : '',
-        target: f.mode === 'SEMUA' ? 'SEMUA' : f.mode === 'UNIT' ? f.target : 'PILIHAN', people: f.mode === 'NAMA' ? f.people.slice() : [], removeFile: !!f.removeFile };
+        target: f.mode === 'SEMUA' ? 'SEMUA' : f.mode === 'UNIT' ? f.target : 'PILIHAN', people: f.mode === 'NAMA' ? f.people.slice() : [], removeFile: !!f.removeFile,
+        by: f.by === '__LAIN' ? String(f.byOther || '').trim().toUpperCase() : f.by };
       if (file) obj.file = file;
       call('simpanTugasan', [auth(), obj], function (d) {
         S.tgBusy = false;
@@ -2831,6 +3006,52 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     rd.readAsDataURL(f.file);
   }
 
+  // ---------- telefon: menu bawah dan menu "Lagi"
+  var BNAV = [['dashboard', 'Utama'], ['records', 'Rekod'], ['calendar', 'Kalendar'], ['tugasan', 'Tugasan']];
+  var MORE = ['form', 'holidays', 'leave', 'catatan'];
+  function navIcon(page) { var n = document.querySelector('.side .navbtn[data-page="' + page + '"] svg'); return n ? n.outerHTML : ''; }
+  var ICON_MORE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="16" cy="12" r=".9" fill="currentColor"/></svg>';
+  function buildBnav() {
+    var n = $('#bnav'); if (!n || n.childElementCount) return;
+    n.innerHTML = BNAV.map(function (x) {
+      return '<button type="button" data-act="go" data-page="' + x[0] + '">' + navIcon(x[0]) + '<span>' + x[1] + '</span>' + (x[0] === 'tugasan' ? '<i class="bb" id="tgsBadge2" hidden></i>' : '') + '</button>';
+    }).join('') + '<button type="button" data-act="openMore" data-page="__more">' + ICON_MORE + '<span>Lagi</span></button>';
+  }
+  function syncBnav() {
+    buildBnav();
+    document.querySelectorAll('#bnav button').forEach(function (b) {
+      var cur = b.dataset.page === S.page || (b.dataset.page === '__more' && MORE.indexOf(S.page) >= 0);
+      if (cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    document.body.classList.toggle('no-fab', !S.ready || ['dashboard', 'records', 'calendar'].indexOf(S.page) < 0);
+    var a = $('#tgsBadge'), c = $('#tgsBadge2');
+    if (a && c) { c.textContent = a.textContent; c.hidden = a.hidden; }
+  }
+  var moreReturn = null;
+  function openMore() {
+    var item = function (act, page, label, sub, icon) {
+      return '<button type="button" data-act="' + act + '"' + (page ? ' data-page="' + page + '"' : '') + (page && page === S.page ? ' aria-current="page"' : '') + '>' +
+        (icon || navIcon(page)) + '<span>' + esc(label) + '</span>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</button>';
+    };
+    var ic = function (d) { return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+    $('#moreBody').innerHTML =
+      item('go', 'form', 'Rekod Baharu') + item('go', 'holidays', 'Cuti Umum') +
+      (bakiAktif() ? item('go', 'leave', 'Baki Cuti') : '') + item('go', 'catatan', 'Aktiviti Individu') + '<hr>' +
+      item('openWho', '', S.me ? 'Tukar nama' : 'Pilih nama anda', S.me || '', ic('<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/>')) +
+      item('refresh', '', 'Muat semula', ($('#syncLabel') || {}).textContent || '', ic('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>')) +
+      (S.admin ? item('exitAdmin', '', 'Keluar mod penyelaras', '', ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>'))
+        : item('openAdmin', '', 'Mod penyelaras', '', ic('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>')));
+    moreReturn = document.activeElement;
+    $('#moreSheet').hidden = false;
+    var f = document.querySelector('#moreBody button'); if (f) f.focus({ preventScroll: true });
+  }
+  function closeMore(keepFocus) {
+    if ($('#moreSheet').hidden) return;
+    $('#moreSheet').hidden = true;
+    if (!keepFocus && moreReturn && document.body.contains(moreReturn)) moreReturn.focus();
+    moreReturn = null;
+  }
+
   // ---------- render + actions
   function render() {
     if (S.page === 'leave' && !bakiAktif()) S.page = 'dashboard';
@@ -2838,7 +3059,7 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
       if (b.dataset.page === 'leave') b.hidden = !bakiAktif();
       if (b.dataset.page === S.page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    tgBadge();
+    tgBadge(); syncBnav();
     var v = $('#view');
     if (!S.ready) { v.innerHTML = viewLoading(); return; }
     if (S.page === 'form' && !S.form) S.form = blankForm();
@@ -3714,10 +3935,15 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     if (ev.target.id === 'pdfSheet') { closePdfSheet(); return; }
     if (ev.target.id === 'whoSheet') { closeWho(); return; }
     if (ev.target.id === 'adminSheet') { closeAdmin(); return; }
+    if (ev.target.id === 'aptSheet') { closeApt(); return; }
+    if (ev.target.id === 'moreSheet') { closeMore(); return; }
     var b = ev.target.closest('[data-act]');
     if (!b || b.disabled) return;
     var act = b.dataset.act, val = b.dataset.val, id = b.dataset.id, k = b.dataset.k;
+    if (b.closest('#moreSheet') && act !== 'closeMore') closeMore(true);
     switch (act) {
+      case 'openMore': openMore(); break;
+      case 'closeMore': closeMore(); break;
       case 'openShare': openShare(S.selectedDate, false); break;
       case 'doPrint':
         document.body.classList.add('printing-report');
@@ -3856,6 +4082,9 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
         renderCat(k); break;
       case 'gajiAdmin': openGaji(); break;
       case 'openPin': openPin(); break;
+      case 'openApt': openApt(); break;
+      case 'closeApt': closeApt(); break;
+      case 'aptCopy': aptCopy(val, b); break;
       case 'closePin': closePin(); break;
       case 'pinRemove': pinRemove(); break;
       case 'pinReset': pinResetAdmin(val); break;
@@ -3996,6 +4225,7 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     if (t.dataset.nota != null) { S.notaDraft[t.dataset.nota] = t.value; return; }
     if (t.dataset.cf != null && S.cf) { S.cf[t.dataset.cf] = t.value; return; }
     if (t.id === 'tf-q' && S.tf) { S.tf.q = t.value; updatePeople(); return; }
+    if (t.id === 'tf-by' && S.tf) { var was = S.tf.by; S.tf.by = t.value; if ((was === '__LAIN') !== (t.value === '__LAIN')) { renderTg('tf-by'); var o = $('#tf-byother'); if (o) o.focus(); } return; }
     if (t.id === 'tg-q') { S.tgQ = t.value; var pos = t.selectionStart; render(); var q2 = $('#tg-q'); if (q2) { q2.focus(); try { q2.setSelectionRange(pos, pos); } catch (x) {} } return; }
     if (t.dataset.tf != null && S.tf) { S.tf[t.dataset.tf] = t.value; return; }
     if (t.dataset.hol != null) { S.holForm[t.dataset.hol] = t.value; return; }
@@ -4071,6 +4301,8 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
     if (!$('#gajiSheet').hidden) closeGaji();
     if (!$('#tgSheet').hidden) closeTg();
     if (!$('#pinSheet').hidden) closePin();
+    if (!$('#aptSheet').hidden) closeApt();
+    closeMore();
   });
   window.addEventListener('afterprint', function () { document.body.classList.remove('printing-report'); document.title = 'JEJAK JSS'; });
 
