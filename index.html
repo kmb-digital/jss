@@ -479,6 +479,9 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
 .gj-res b{color:var(--ink)}
 .aksesbar{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
 .aksesbar .grow{flex:1 1 280px}
+.st.na{background:#EEF0F4;color:#5A6684}
+.prog details.na summary{color:var(--muted)}
+.dt-meta .na-link{font-size:12.5px;padding:0;min-height:0;color:var(--muted);text-decoration:underline}
 #aptSheet .aptf{display:grid;gap:6px}
 #aptSheet .aptf .lbl{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--ink2)}
 #aptSheet .aptf .lbl span{flex:1}
@@ -1298,8 +1301,8 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
         due: ISO.test(x.due || '') ? x.due : '', time: /^\d{2}:\d{2}$/.test(x.time || '') ? x.time : '', closed: x.closed && x.closed.at ? { at: str(x.closed.at), by: str(x.closed.by) } : null, target: str(x.target) || 'SEMUA', people: Array.isArray(x.people) ? x.people.map(str).filter(Boolean) : [],
         by: str(x.by), entry: str(x.entry), fileName: str(x.fileName), fileId: str(x.fileId), created: str(x.created) };
     });
-    SIAP = {};
-    ((d && d.siap) || []).forEach(function (x) { if (x && x.id && x.name) (SIAP[x.id] = SIAP[x.id] || {})[x.name] = str(x.at); });
+    SIAP = {}; TB = {};
+    ((d && d.siap) || []).forEach(function (x) { if (x && x.id && x.name) ((x.tb ? TB : SIAP)[x.id] = (x.tb ? TB : SIAP)[x.id] || {})[x.name] = str(x.at); });
     HOL = {}; HOL_LIST = [];
     ((d && d.holidays) || []).forEach(function (h) {
       if (h && ISO.test(h.date || '')) { HOL[h.date] = { date: h.date, name: String(h.name || 'Cuti umum'), type: HOL_TYPES.indexOf(h.type) >= 0 ? h.type : HOL_TYPES[0] }; HOL_LIST.push(HOL[h.date]); }
@@ -2592,7 +2595,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
   // ---------- Tugasan & Pautan (dikongsi dalam jabatan; sesiapa boleh tambah, pengirim atau penyelaras boleh ubah)
   var TTYPES = { TUGASAN: { label: 'Tugasan', hint: 'Ada tarikh akhir. Guru boleh tanda siap.' },
     PERINGATAN: { label: 'Peringatan', hint: 'Makluman tetap tanpa tarikh akhir dan tanpa tanda siap, contohnya "Isi cuti dalam JEJAK sebelum 9 pagi".' }, PAUTAN: { label: 'Pautan', hint: 'Link yang selalu dikongsi: borang, portal, folder Drive.' }, FAIL: { label: 'Fail', hint: 'Templat, surat atau borang untuk dimuat turun.' } };
-  var TGS = [], SIAP = {};
+  var TGS = [], SIAP = {}, TB = {};
   var HAD_FAIL = 10 * 1024 * 1024;
   var LEPAS_HARI = 14;
   var PIN_SVG = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
@@ -2627,9 +2630,14 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     var p = t.people;
     return p.length === 1 ? p[0] : p.length === 2 ? p[0] + ' dan ' + p[1] : p.length + ' orang';
   }
-  function tgFor(t) {
+  // Sasaran asal tugasan (sebelum ditolak yang Tidak berkenaan).
+  function tgTarget(t) {
     return STAFF.filter(function (n) { return t.target === 'SEMUA' || (t.target === 'PILIHAN' ? t.people.indexOf(n) >= 0 : STAFF_UNITS[n] === t.target); });
   }
+  function tgNA(t, n) { return !!(TB[t.id] && TB[t.id][n || S.me]); }
+  function tgNAList(t) { return t.type === 'TUGASAN' ? tgTarget(t).filter(function (n) { return tgNA(t, n); }) : []; }
+  // Yang terlibat: sasaran tolak guru yang menanda Tidak berkenaan.
+  function tgFor(t) { return tgTarget(t).filter(function (n) { return !tgNA(t, n); }); }
   function tgMine(t) { return t.type === 'TUGASAN' && !!S.me && tgFor(t).indexOf(S.me) >= 0; }
   function tgDone(t, n) { return !!(SIAP[t.id] && SIAP[t.id][n || S.me]); }
   // Boleh urus: penyelaras, nama yang tertera sebagai pengongsi, atau orang yang memasukkannya ke app.
@@ -2637,11 +2645,11 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
   function tgByLbl(t) { return 'Oleh ' + t.by + (t.entry && t.entry !== t.by ? ' · dimasukkan oleh ' + t.entry : ''); }
   function byDue(a, b) { return a.due !== b.due ? (a.due < b.due ? -1 : 1) : (a.time || '99') < (b.time || '99') ? -1 : (a.time || '99') > (b.time || '99') ? 1 : 0; }
   // Selesai: semua yang terlibat sudah tanda siap, atau ditandakan selesai oleh penyelaras / pengirim.
-  function tgAllDone(t) { var w = tgFor(t); return !!w.length && w.every(function (n) { return tgDone(t, n); }); }
+  function tgAllDone(t) { var w = tgFor(t); return !!tgTarget(t).length && w.every(function (n) { return tgDone(t, n); }); }
   function tgIsClosed(t) { return t.type === 'TUGASAN' && (!!t.closed || tgAllDone(t)); }
   function tgActive() { return TGS.filter(function (t) { return t.type === 'TUGASAN' && !tgIsClosed(t) && dayDiff(t.due) >= -LEPAS_HARI; }).sort(byDue); }
   function pinActive() { return TGS.filter(function (t) { return t.type === 'PERINGATAN' && (!t.due || dayDiff(t.due) >= 0); }).sort(function (a, b) { return a.created < b.created ? 1 : -1; }); }
-  function tgForMe(t) { return !!S.me && tgFor(t).indexOf(S.me) >= 0; }
+  function tgForMe(t) { return !!S.me && tgTarget(t).indexOf(S.me) >= 0; }
   function tgMatch(t) {
     var q = String(S.tgQ || '').trim().toLowerCase();
     if (S.tgMineOnly && !tgForMe(t)) return false;
@@ -2682,7 +2690,8 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
           ' aria-label="' + esc((done ? 'Batal tanda siap: ' : 'Tanda siap: ') + t.title) + '"><i aria-hidden="true"></i>' + (S.tgDoneBusy === t.id ? '…' : done ? 'Siap' : 'Tanda siap') + '</button>';
         return '<div class="dt' + (done ? ' done' : '') + '"><div class="dt-main"><b>' + esc(t.title) + '</b>' +
           '<div class="dt-meta">' + st + (done ? '' : '<span class="cd ' + c.cls + '">' + esc(c.text) + '</span>') + '<span>' + esc(shortDate(t.due) + (t.time ? ' ' + timeLbl(t.time) : '')) + '</span>' +
-          '<span>' + n + '/' + who.length + ' staf siap</span></div></div>' + btn + '</div>';
+          '<span>' + n + '/' + who.length + ' staf siap</span>' +
+          (!all && !done ? '<button type="button" class="link sm na-link" data-act="tgNA" data-id="' + esc(t.id) + '"' + (S.tgDoneBusy === t.id ? ' disabled' : '') + '>Tidak berkenaan</button>' : '') + '</div></div>' + btn + '</div>';
       }).join('') + '</div>' +
       (list.length > show.length ? '<p class="hint" style="margin:0">+' + (list.length - show.length) + ' tugasan lagi di halaman Tugasan &amp; Pautan.</p>' : '') + '</section>';
   }
@@ -2701,17 +2710,19 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
   }
   function tgProg(t) {
     var who = tgFor(t), siap = who.filter(function (n) { return tgDone(t, n); }), belum = who.filter(function (n) { return !tgDone(t, n); });
-    if (!who.length) return '';
+    if (!who.length) return tgNAList(t).length ? '<div class="prog"><span>Semua yang disasarkan menanda Tidak berkenaan.</span><details class="na"><summary>Tidak berkenaan (' + tgNAList(t).length + ')</summary><ol class="names">' + tgNAList(t).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol></details></div>' : '';
     var pct = Math.round(siap.length / who.length * 100);
     return '<div class="prog"><span class="bar" role="img" aria-label="' + siap.length + ' daripada ' + who.length + ' siap"><i style="width:' + pct + '%"></i></span><span><b>' + siap.length + '/' + who.length + '</b> sudah tanda siap</span>' +
       (belum.length ? '<details><summary>Belum siap (' + belum.length + ')</summary><ol class="names">' + belum.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol></details>' : '') +
+      (tgNAList(t).length ? '<details class="na"><summary>Tidak berkenaan (' + tgNAList(t).length + ')</summary><ol class="names">' + tgNAList(t).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol></details>' : '') +
       (siap.length ? '<details class="sudah"><summary>Sudah siap (' + siap.length + ')</summary><ol class="names">' + siap.slice().sort(function (a, b) { return SIAP[t.id][a] < SIAP[t.id][b] ? -1 : 1; }).map(function (n) { var at = SIAP[t.id][n] || ''; return '<li>' + esc(n) + (at ? ' <span class="at">' + esc(shortDate(at.slice(0, 10)) + ' ' + timeLbl(at.slice(11, 16))) + '</span>' : '') + '</li>'; }).join('') + '</ol></details>' : '') + '</div>';
   }
   function taskRow(t) {
     var c = countdown(t), mine = tgMine(t), done = mine && tgDone(t), p = t.due.split('-').map(Number), open = !!S.tgOpen[t.id];
+    var na = !!S.me && tgForMe(t) && tgNA(t);
     var who = tgFor(t), nSiap = who.filter(function (n) { return tgDone(t, n); }).length, closed = tgIsClosed(t);
-    var cls = closed ? 'closed' : done ? 'done' : (c.cls === 'ok' ? '' : c.cls);
-    var chip = closed ? '<span class="cd done">' + (t.closed ? 'Ditandakan selesai' : 'Semua siap') + '</span>' : done ? '<span class="st ok">Sudah siap</span>' : '<span class="cd ' + c.cls + '">' + esc(c.text) + '</span>';
+    var cls = closed ? 'closed' : done || na ? 'done' : (c.cls === 'ok' ? '' : c.cls);
+    var chip = closed ? '<span class="cd done">' + (t.closed ? 'Ditandakan selesai' : 'Semua siap') + '</span>' : done ? '<span class="st ok">Sudah siap</span>' : na ? '<span class="st na">Tidak berkenaan</span>' : '<span class="cd ' + c.cls + '">' + esc(c.text) + '</span>';
     var doneBtn = mine && !t.closed ? '<button type="button" class="donebtn sm" data-act="tgDone" data-id="' + esc(t.id) + '" aria-pressed="' + (done ? 'true' : 'false') + '"' + (S.tgDoneBusy === t.id ? ' disabled' : '') +
       ' aria-label="' + esc((done ? 'Batal tanda siap: ' : 'Tanda siap: ') + t.title) + '"><i aria-hidden="true"></i>' + (S.tgDoneBusy === t.id ? '…' : done ? 'Siap' : 'Tanda siap') + '</button>' : '';
     var canClose = tgCan(t) && t.type === 'TUGASAN' && !tgAllDone(t);
@@ -2719,7 +2730,9 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
         '<div class="meta"><span>Tarikh akhir: ' + esc(dueLbl(t)) + '</span><span>Untuk: ' + esc(tgTargetLbl(t)) + '</span><span>' + esc(tgByLbl(t)) + '</span>' +
           (t.closed ? '<span>Ditandakan selesai oleh ' + esc(t.closed.by) + ', ' + esc(shortDate(t.closed.at.slice(0, 10))) + '</span>' : '') + '</div>' +
         (t.detail ? '<div class="detail">' + esc(t.detail) + '</div>' : '') + tgAttach(t) + tgProg(t) +
-        '<div class="tg-acts"><button type="button" class="link" data-act="tgWa" data-id="' + esc(t.id) + '">Peringatan WhatsApp</button>' +
+        '<div class="tg-acts">' + (na && !t.closed ? '<button type="button" class="link" data-act="tgNA" data-id="' + esc(t.id) + '">Batal Tidak berkenaan</button>'
+          : mine && !done && !closed ? '<button type="button" class="link" data-act="tgNA" data-id="' + esc(t.id) + '">Tidak berkenaan bagi saya</button>' : '') +
+          '<button type="button" class="link" data-act="tgWa" data-id="' + esc(t.id) + '">Peringatan WhatsApp</button>' +
           (canClose ? (t.closed ? '<button type="button" class="link" data-act="tgReopen" data-id="' + esc(t.id) + '">Buka semula</button>'
             : '<button type="button" class="link" data-act="tgClose" data-id="' + esc(t.id) + '">Tandakan selesai</button>') : '') +
           (tgCan(t) ? '<button type="button" class="link" data-act="tgEdit" data-id="' + esc(t.id) + '">Edit</button><button type="button" class="link red" data-act="tgAskDel" data-id="' + esc(t.id) + '">Padam</button>' : '') + '</div>' +
@@ -2841,6 +2854,25 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
       applyData(d, ++S.seq);
       render();
       toast(want ? 'Ditanda siap. Terima kasih!' : 'Tanda siap dibatalkan');
+    }, function (e) {
+      S.tgDoneBusy = '';
+      var c = codeOf(e);
+      if (isAuthCode(c)) { render(); handleAuth(c); return; }
+      render(); toast(message(c));
+    });
+  }
+  // Tidak berkenaan: guru menandakan tugasan ini tidak melibatkannya (atau membatalkannya).
+  function tgToggleNA(id) {
+    var t = TGS.filter(function (x) { return x.id === id; })[0];
+    if (!t || S.tgDoneBusy) return;
+    if (!S.me) { toast('Pilih nama anda dahulu.'); openWho(); return; }
+    var want = !tgNA(t);
+    S.tgDoneBusy = id; render();
+    call('tandaSiap', [auth(), id, want, 'TB'], function (d) {
+      S.tgDoneBusy = '';
+      applyData(d, ++S.seq);
+      render();
+      toast(want ? 'Ditanda Tidak berkenaan. Tugasan ini tidak lagi dikira belum siap untuk anda.' : 'Tidak berkenaan dibatalkan');
     }, function (e) {
       S.tgDoneBusy = '';
       var c = codeOf(e);
@@ -4082,6 +4114,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
         renderCat(k); break;
       case 'gajiAdmin': openGaji(); break;
       case 'openPin': openPin(); break;
+      case 'tgNA': tgToggleNA(id); break;
       case 'openApt': openApt(); break;
       case 'closeApt': closeApt(); break;
       case 'aptCopy': aptCopy(val, b); break;
