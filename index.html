@@ -493,8 +493,8 @@ input[type=password],input[type=number]{background:var(--white);border:1px solid
 #gajiSheet textarea{min-height:170px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5}
 .lvl{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);background:var(--white);white-space:nowrap}
 .lvl.hi{background:var(--navy);border-color:var(--navy);color:#fff}
-.lvrow.dt{grid-template-columns:minmax(0,2.4fr) repeat(6,minmax(64px,.8fr)) 56px}
-.lvwrap .lvtable.dt{min-width:800px}
+.lvrow.dept{grid-template-columns:minmax(0,2.4fr) repeat(6,minmax(64px,.8fr)) 56px}
+.lvwrap .lvtable.dept{min-width:800px}
 .lvrow .ctr-c{text-align:center}
 .leavecard .lc-cap.warn{color:#9A3412;font-weight:700}
 .navlab{min-width:0}
@@ -2280,10 +2280,10 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     var any = rows.filter(function (s) { return s.ctn.length || s.pgl.length; }).length;
     var top = -1;
     rows.forEach(function (s) { var i = LEVELS.indexOf(s.level); if (i > top) top = i; });
-    var table = '<div class="lvwrap"><div class="lvtable dt">' +
-      '<div class="lvrow dt h"><span>Nama</span><span class="num">Catatan</span><span class="ctr-c">Peringkat</span><span class="num">Pelajar</span><span class="num">JK</span><span class="num">Berterusan</span><span class="num">Tugas rasmi</span><span></span></div>' +
+    var table = '<div class="lvwrap"><div class="lvtable dept">' +
+      '<div class="lvrow dept h"><span>Nama</span><span class="num">Catatan</span><span class="ctr-c">Peringkat</span><span class="num">Pelajar</span><span class="num">JK</span><span class="num">Berterusan</span><span class="num">Tugas rasmi</span><span></span></div>' +
       rows.map(function (s) {
-        return '<div class="lvrow dt"><span><b>' + esc(s.name) + '</b><br><span style="color:var(--muted);font-size:12px">' + esc(STAFF_UNITS[s.name] || '') + '</span></span>' +
+        return '<div class="lvrow dept"><span><b>' + esc(s.name) + '</b><br><span style="color:var(--muted);font-size:12px">' + esc(STAFF_UNITS[s.name] || '') + '</span></span>' +
           '<span class="num">' + s.ctn.length + '</span><span class="ctr-c">' + (s.level ? lvlTag(s.level) : '—') + '</span><span class="num">' + s.students + '</span>' +
           '<span class="num">' + s.jk.length + '</span><span class="num">' + s.ber.length + '</span><span class="num">' + s.tugas.length + '</span>' +
           '<button type="button" class="link" data-act="catPerson" data-val="' + esc(s.name) + '">Lihat</button></div>';
