@@ -220,6 +220,72 @@ h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3
 .day .dots{display:flex;flex-wrap:wrap;gap:3px}
 .day .dots i{width:8px;height:8px;border-radius:50%}
 .day .cnt{font-size:11px;color:var(--muted)}
+
+/* Takwim KMB dalam Kalendar (penanda ungu) */
+.day .dnrow{display:flex;align-items:center;width:100%;gap:4px}
+.day .kw{white-space:nowrap;font-size:10px;font-weight:700;color:#5B6983;background:#EEF2F8;border-radius:5px;padding:1px 5px;margin-left:auto}
+.day .kq{display:flex;flex-wrap:wrap;gap:3px}
+.day .kq i{width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:#8A6CC0}
+.kdia{display:inline-block;width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:#8A6CC0}
+.kmbtog{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink2);margin-left:auto;cursor:pointer}
+.kmbhead{margin:6px 0 0;font-size:12.5px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.kmblist{display:grid;gap:6px}
+.kmbit{display:flex;gap:10px;align-items:center;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-left:4px solid;border-radius:8px;background:#FAFBFD}
+.kmbit .grow{flex:1;min-width:0}
+.kmbit small{display:block;color:var(--muted);font-size:11.5px}
+.kmbit .btn{flex:none}
+/* Salin dari Takwim KMB dalam borang */
+.tkbox{border:1px solid var(--line2);border-radius:12px;background:#FAFBFD;padding:12px 14px;display:grid;gap:10px}
+.tkbox .tkhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tkbox .tkhead b{flex:1;font-size:13.5px}
+.tklist{display:grid;gap:6px;max-height:260px;overflow:auto}
+.tkit{appearance:none;display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);border-left:4px solid;border-radius:8px;background:#fff;padding:8px 10px;font-size:13px;color:var(--ink)}
+.tkit:hover{background:var(--sand)}
+.tkit .d{flex:none;width:52px;font-weight:700;font-size:12px;color:var(--ink2)}
+.tkit small{display:block;color:var(--muted);font-size:11.5px}
+.tknote{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;background:#EAF1FB;color:#1F4F8F}
+.tknote.warn{background:#FDF1DE;color:#7A4E06}
+/* Bahagian SKU dalam borang */
+.skubox{border:1px solid #D9CCF0;background:#F7F3FD;border-radius:12px;padding:12px 14px;display:grid;gap:12px}
+.skubox .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.skubox select{max-width:340px}
+.skubox.akt{border-color:var(--line2);background:#F4F7FB}
+/* Rekod SKU */
+.skuk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.skuk .card .num{font-size:30px}
+.skufil{display:flex;gap:6px;flex-wrap:wrap}
+.skufil button{appearance:none;border:1px solid var(--line2);background:var(--white);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.skufil button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.skur{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.skur:first-child{border-top:0}
+.skur .sd{font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.35}
+.skur h3{margin:0 0 4px;font-size:15px}
+.skur .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+.skur .sks{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.skc{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--stone);color:var(--ink2)}
+.skc.miss{background:#FDF1DE;color:#8A5A0B}
+.skc.ok{background:#E3F3EA;color:#1E6B43}
+.skc.src{background:#EAF1FB;color:#1F5FAE}
+.skc.priv{background:#F1ECFA;color:#5B3E96}
+.skbar{height:6px;border-radius:9px;background:var(--stone);overflow:hidden;width:120px}
+.skbar i{display:block;height:100%;border-radius:9px}
+.sugg{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px dashed var(--line2);border-radius:10px;background:var(--ivory)}
+.sugg .grow{flex:1;min-width:0}
+.sugg b{display:block;font-size:13.5px}
+.sugg span{font-size:12px;color:var(--muted)}
+.sugg .acts{display:flex;gap:8px;align-items:center}
+@media (max-width:820px){
+  .day .kq i{width:6px;height:6px}
+  .day .kw{display:none}
+  .skuk{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .skur{grid-template-columns:minmax(0,1fr);gap:6px}
+  .skur .sks{flex-direction:row;align-items:center;justify-content:space-between}
+  .skufil{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .skufil button{flex:none}
+  .sugg{flex-wrap:wrap}
+  .sugg .acts{width:100%}
+  .sugg .acts .btn{flex:1}
+}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 
@@ -727,6 +793,10 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5h6V7H9z"/><path d="M8.5 12.5l2 2 4-4.5M8.5 17.5h7"/></svg>
         Aktiviti Individu
       </button>
+      <button type="button" class="navbtn" data-act="go" data-page="sku">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M12 6.4l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.5l2-.3z"/><path d="M8.6 13.3L7 20.5l5-2.4 5 2.4-1.6-7.2"/></svg>
+        Rekod SKU
+      </button>
     </nav>
     <div class="sidefoot">
       <span class="tagline">Keberadaan Diketahui, Urusan Dipermudah.</span>
@@ -961,7 +1031,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
   // Kelayakan cuti rehat: { 'NAMA|2026': { name, year, entitlement, before, updated } } (guru menerima baki sendiri sahaja)
   var BAL = {};
   // Aktiviti Individu: catatan aktiviti, penglibatan (jawatankuasa dan sumbangan berterusan) dan nota bulanan. Guru menerima data sendiri sahaja.
-  var CTN = [], PGL = [], NOTA = [];
+  var CTN = [], PGL = [], NOTA = [], SKU = [], SKUREF = {};
   // Baki Cuti hanya dipaparkan mulai tahun ini (nilai sebenar datang dari pelayan).
   var BAKI_MULA = 2027;
   function bakiAktif() { return Number(todayISO().slice(0, 4)) >= BAKI_MULA; }
@@ -1173,7 +1243,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     leaveYear: Number(startDate.slice(0, 4)), leaveFor: '', leaveForm: null, leaveErr: '', leaveBusy: false,
     holYear: Number(startDate.slice(0, 4)), holForm: { date: '', end: '', name: '', type: 'Cuti Umum' }, holEditing: null, holErr: '', holBusy: false, holConfirm: null,
     catPeriod: startDate.slice(0, 7), catPerson: '', cf: null, catBusy: false, catConfirm: null, notaDraft: {}, pdfKind: 'rekod',
-    gaji: '', akses: 'PERLU', gajiErr: '', gajiBusy: false, aksesRingkas: null, gajiRes: null, pinPeribadi: false, pinBusy: false, pinBuang: false, pinReset: '',
+    gaji: '', akses: 'PERLU', skuAkses: 'PERLU', skuKat: 'ALL', skuYear: '', skuConfirm: null, kmbShow: true, gajiErr: '', gajiBusy: false, aksesRingkas: null, gajiRes: null, pinPeribadi: false, pinBusy: false, pinBuang: false, pinReset: '',
     tgFilter: 'AKTIF', tgQ: '', tgMineOnly: false, tgOpen: {}, tf: null, tgBusy: false, tgConfirm: null, tgDoneBusy: ''
   };
   // Nombor gaji disimpan pada peranti ini bersama nama pemiliknya; jika nama bertukar, ia dibuang.
@@ -1187,6 +1257,8 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
   S.gaji = gajiFor(S.me);
   // Data peribadi (Aktiviti Individu, Baki Cuti) dibuka untuk penyelaras, atau guru yang nombor gajinya disahkan pelayan.
   function peribadiBuka() { return S.admin || S.akses === 'OK'; }
+  // Rekod SKU: hanya pensyarah sendiri (penyelaras juga perlu nombor gaji / PIN peribadi sendiri).
+  function skuBuka() { return !!S.me && S.skuAkses === 'OK'; }
   function visibleRows() { return S.rows; }
   function canEdit(r) { return S.admin || (!!S.me && r.name === S.me); }
   // Guru biasa merekod atas nama sendiri; penyelaras boleh memilih sesiapa.
@@ -1316,12 +1388,19 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     });
     S.admin = !!(d && d.admin);
     S.akses = S.admin ? 'OK' : ((d && d.akses) || 'PERLU');
+    S.skuAkses = (d && d.skuAkses) || 'PERLU';
+    SKU = ((d && d.sku) || []).filter(function (x) { return x && typeof x.id === 'string' && (x.src === 'SKU' ? ISO.test(x.date || '') && x.title : x.ref); }).map(function (x) {
+      return { id: x.id, src: x.src === 'SKU' ? 'SKU' : 'AKTIVITI', ref: str(x.ref), on: x.on !== false, kat: SKU_KAT[x.kat] ? x.kat : '', dok: SKU_DOK[x.dok] ? x.dok : 'BELUM',
+        title: str(x.title), date: ISO.test(x.date || '') ? x.date : '', role: str(x.role), level: lvl(x.level), link: /^https?:\/\//i.test(str(x.link)) ? x.link : '', detail: str(x.detail) };
+    });
+    SKUREF = {}; SKU.forEach(function (x) { if (x.src === 'AKTIVITI') SKUREF[x.ref] = x; });
     S.aksesRingkas = S.admin && d && d.aksesRingkas && Array.isArray(d.aksesRingkas.belum) ? { jumlah: Number(d.aksesRingkas.jumlah) || 0, belum: d.aksesRingkas.belum.map(String),
       pin: Array.isArray(d.aksesRingkas.pin) ? d.aksesRingkas.pin.map(String) : [] } : null;
     S.pinPeribadi = !!(d && d.pinPeribadi);
-    if ((S.akses === 'SALAH' || S.akses === 'KUNCI') && S.gaji) {
+    var stP = S.admin ? S.skuAkses : S.akses;
+    if ((stP === 'SALAH' || stP === 'KUNCI') && S.gaji) {
       S.gaji = ''; store.del(GAJI_KEY);
-      S.gajiErr = S.akses !== 'SALAH' ? '' : S.pinPeribadi ? 'Anda menggunakan PIN peribadi. Masukkan PIN itu untuk membuka.' : message('AKSES_SALAH') + ' Masukkan semula.';
+      S.gajiErr = stP !== 'SALAH' ? '' : S.pinPeribadi ? 'Anda menggunakan PIN peribadi. Masukkan PIN itu untuk membuka.' : message('AKSES_SALAH') + ' Masukkan semula.';
     }
     if (S.akses === 'OK') S.gajiErr = '';
     S.loadedAt = Date.now(); S.ready = true; S.loadErr = '';
@@ -1678,6 +1757,8 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
   function renderTableIfOpen() { if (S.page === 'records' && $('#tbody')) renderTable(); }
 
   function viewCalendar() {
+    var kmbOn = S.kmbShow && TK.ev.length > 0;
+    loadTakwim();
     var ym = S.month.split('-').map(Number), y = ym[0], m = ym[1];
     var first = new Date(y, m - 1, 1);
     var offset = (first.getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
@@ -1689,11 +1770,12 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
       if (d < 1 || d > days) { cells += '<span class="day blank" aria-hidden="true"></span>'; continue; }
       var date = S.month + '-' + pad(d);
       var found = vis.filter(function (r) { return sameDay(r, date); });
-      var hol = HOL[date], wk = !hol && isWeekend(date);
-      cells += '<button type="button" class="day' + (date === S.selectedDate ? ' sel' : '') + (hol ? ' hol' : wk ? ' wk' : '') + '" data-act="day" data-val="' + date + '" data-k="day-' + date + '" aria-pressed="' + (date === S.selectedDate) + '" aria-label="' + d + ' ' + MONTHS[m - 1] + (hol ? ', ' + esc(hol.name) : '') + (found.length ? ', ' + found.length + ' rekod' : '') + '">' +
-        '<span class="dn">' + d + '</span>' + (hol ? '<span class="hn">' + esc(hol.name) + '</span>' : '') +
+      var hol = HOL[date], wk = !hol && isWeekend(date), nk = kmbOn ? tkOn(date).length : 0;
+      cells += '<button type="button" class="day' + (date === S.selectedDate ? ' sel' : '') + (hol ? ' hol' : wk ? ' wk' : '') + '" data-act="day" data-val="' + date + '" data-k="day-' + date + '" aria-pressed="' + (date === S.selectedDate) + '" aria-label="' + d + ' ' + MONTHS[m - 1] + (hol ? ', ' + esc(hol.name) : '') + (found.length ? ', ' + found.length + ' rekod' : '') + (nk ? ', ' + nk + ' acara Takwim KMB' : '') + '">' +
+        '<span class="dnrow"><span class="dn">' + d + '</span>' + (kmbOn && tkWeek(date) ? '<span class="kw">' + esc(tkWeek(date)) + '</span>' : '') + '</span>' + (hol ? '<span class="hn">' + esc(hol.name) + '</span>' : '') +
         '<span class="dots">' + found.slice(0, 9).map(function (r) { return '<i style="background:' + CAT[r.category].dot + '"></i>'; }).join('') + '</span>' +
         (found.length ? '<span class="cnt">' + found.length + ' rekod</span>' : '') +
+        (function () { var k = kmbOn ? tkOn(date) : []; return k.length ? '<span class="kq">' + k.slice(0, 6).map(function () { return '<i></i>'; }).join('') + '</span>' : ''; })() +
         '</button>';
     }
     var items = vis.filter(function (r) { return sameDay(r, S.selectedDate); }).sort(byStart);
@@ -1703,11 +1785,12 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
         '<section class="panel wide">' +
           '<div class="monthnav"><button type="button" class="iconbtn" data-act="prevMonth" data-k="prevMonth" aria-label="Bulan sebelumnya">‹</button><h2>' + MONTHS[m - 1] + ' ' + y + '</h2><button type="button" class="iconbtn" data-act="nextMonth" data-k="nextMonth" aria-label="Bulan seterusnya">›</button></div>' +
           '<div class="calendar">' + DAYNAMES.map(function (n) { return '<div class="dayname">' + n + '</div>'; }).join('') + cells + '</div>' +
-          '<div class="legend"><span><i class="dot" style="background:' + CAT.CUTI.dot + '"></i>Cuti</span><span><i class="dot" style="background:' + CAT.TUGAS_RASMI.dot + '"></i>Tugas rasmi</span><span><i class="dot" style="background:' + CAT.TIME_OFF.dot + '"></i>Time off</span><span><i class="dot" style="background:#E9D79E"></i>Cuti umum</span></div>' +
+          '<div class="legend"><span><i class="dot" style="background:' + CAT.CUTI.dot + '"></i>Cuti</span><span><i class="dot" style="background:' + CAT.TUGAS_RASMI.dot + '"></i>Tugas rasmi</span><span><i class="dot" style="background:' + CAT.TIME_OFF.dot + '"></i>Time off</span><span><i class="dot" style="background:#E9D79E"></i>Cuti umum</span>' + (TK.ev.length ? '<span><i class="kdia"></i>Acara Takwim KMB</span><label class="kmbtog"><input type="checkbox" id="kmbShow"' + (S.kmbShow ? ' checked' : '') + '> Tunjuk Takwim KMB</label>' : '') + '</div>' +
         '</section>' +
         '<section class="panel narrow"><h2>' + esc(longDate(S.selectedDate)) + '</h2>' +
           (isOffDay(S.selectedDate) ? offNote(S.selectedDate)
             : items.length ? '<div class="list">' + items.map(entry).join('') + '</div>' : '<div class="empty">Tiada rekod pada tarikh ini.</div>') +
+          (kmbOn ? tkDayPanel(S.selectedDate) : '') +
         '</section>' +
       '</div></div>';
   }
@@ -1909,12 +1992,13 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     return out.join(', ');
   }
   // Skrin nombor gaji untuk guru (Aktiviti Individu dan Baki Cuti).
-  function lockPanel() {
+  function lockPanel(kind) {
     if (!S.me) return '<section class="panel"><div class="note">Pilih nama anda dahulu.</div><div><button type="button" class="btn" data-act="openWho">Pilih nama anda</button></div></section>';
-    var st = S.akses, locked = st === 'KUNCI' || st === 'BELUM_DAFTAR';
+    var sku = kind === 'sku', st = sku ? S.skuAkses : S.akses, locked = st === 'KUNCI' || st === 'BELUM_DAFTAR';
     var msg = st === 'KUNCI' ? message('AKSES_KUNCI') : st === 'BELUM_DAFTAR' ? message('AKSES_BELUM_DAFTAR') : S.gajiErr;
-    return '<section class="panel lockcard"><h2>Data peribadi dikunci</h2>' +
-      '<p class="hint" style="margin:0">Aktiviti Individu' + (bakiAktif() ? ' dan Baki Cuti' : '') + ' hanya boleh dilihat oleh anda dan penyelaras. ' +
+    return '<section class="panel lockcard"><h2>' + (sku ? 'Rekod SKU dikunci' : 'Data peribadi dikunci') + '</h2>' +
+      '<p class="hint" style="margin:0">' + (sku ? 'Rekod SKU hanya boleh dilihat oleh anda sendiri. Penyelaras tidak dapat melihatnya. '
+        : 'Aktiviti Individu' + (bakiAktif() ? ' dan Baki Cuti' : '') + ' hanya boleh dilihat oleh anda dan penyelaras. Rekod SKU hanya untuk anda. ') +
         (S.pinPeribadi ? 'Masukkan <b>PIN peribadi</b> yang anda tetapkan untuk membukanya. PIN ini diingat pada peranti ini sahaja.' : 'Masukkan nombor gaji anda untuk membukanya. Nombor ini diingat pada peranti ini sahaja.') + '</p>' +
       '<p class="hint" style="margin:0">Untuk <b>' + esc(S.me) + '</b>. Bukan anda? <button type="button" class="link" data-act="openWho">Tukar nama</button></p>' +
       (locked ? '' : '<form id="gajiGate" autocomplete="off" novalidate><div class="lk-row"><input id="gj-in" type="password" autocomplete="off"' +
@@ -1932,12 +2016,13 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     call('masuk', [auth()], function (d) {
       S.gajiBusy = false;
       if (!applyData(d, seq)) { render(); return; }
-      if (S.akses === 'OK') {
+      var st = S.admin ? S.skuAkses : S.akses;
+      if (st === 'OK') {
         S.gaji = tried; store.set(GAJI_KEY, JSON.stringify({ n: S.me, g: tried })); S.gajiErr = '';
-        render(); toast('Data peribadi dibuka');
+        render(); toast(S.admin ? 'Rekod SKU dibuka' : 'Data peribadi dibuka');
       } else {
         S.gaji = ''; store.del(GAJI_KEY);
-        S.gajiErr = S.akses === 'SALAH' ? (S.pinPeribadi ? 'PIN peribadi' : 'Nombor gaji') + ' tidak sepadan dengan nama ini. Semak dan cuba lagi.' : '';
+        S.gajiErr = st === 'SALAH' ? (S.pinPeribadi ? 'PIN peribadi' : 'Nombor gaji') + ' tidak sepadan dengan nama ini. Semak dan cuba lagi.' : '';
         render(); var i1 = $('#gj-in'); if (i1) i1.focus();
       }
     }, function (e) {
@@ -2355,7 +2440,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     return { type: type, id: '', name: name, title: '', roles: [], roleOther: '', roleOn: !(ROLE_OPTS[type] || []).length, level: 'Kolej', levelOn: false, levelOther: '', files: [], keep: [], newFiles: [], date: today.slice(0, 7) === m ? today : m + '-01', count: '', result: '', detail: '', link: '',
       duties: '', freq: '', from: m, to: '' };
   }
-  function openCat(type, id) {
+  function openCat(type, id, pre) {
     var who = catWho(), f;
     if (id) {
       var c = CTN.filter(function (x) { return x.id === id; })[0], g = PGL.filter(function (x) { return x.id === id; })[0];
@@ -2368,9 +2453,18 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
       if (c) { f.files = c.files.slice(); f.keep = c.files.map(function (x) { return x.id; }); }
       if (!(S.admin || f.name === S.me)) { toast(message('BUKAN_PEMILIK')); return; }
     } else {
-      if (!who || who === 'ALL') return;
-      f = cfBase(CTYPES[type] ? type : 'PERTANDINGAN', who);
+      var nm = (pre && pre.name) || who;
+      if (!nm || nm === 'ALL') return;
+      f = cfBase(CTYPES[type] ? type : 'PERTANDINGAN', nm);
+      if (pre) {
+        if (pre.title) f.title = pre.title;
+        if (pre.date && ISO.test(pre.date)) { f.date = pre.date; f.from = pre.date.slice(0, 7); }
+        if (pre.fromTk) f.fromTk = pre.fromTk;
+        if (pre.skuMode) { f.skuMode = true; f.toAkt = true; }
+      }
     }
+    var mref = f.id ? SKUREF[f.id] : null;
+    f.sku = { on: mref ? mref.on : true, kat: mref && mref.kat ? mref.kat : '', dok: mref ? mref.dok : 'BELUM' };
     S.cf = f;
     catError('');
     catReturn = document.activeElement;
@@ -2398,14 +2492,18 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     return out;
   }
   function renderCat(focusKey) {
-    var f = S.cf, t = f.type, pgl = CTYPES[t].pgl, editing = !!f.id;
+    var f = S.cf;
+    if (f.skuOnly || (f.skuMode && !f.toAkt)) { renderSkuOnly(focusKey); return; }
+    var t = f.type, pgl = CTYPES[t].pgl, editing = !!f.id;
     var chipRow = function (act, list, cur) {
       return '<div class="seg">' + list.map(function (x) { return choice('cf-' + act + '-' + x, act, x, x, cur === x); }).join('') + '</div>';
     };
     var h = '';
+    if (f.skuMode) h += aktToggle(f);
     if (!editing) {
       h += '<div class="field"><span class="flabel">Jenis catatan</span><div class="seg">' + CTYPE_ORDER.map(function (k) { return choice('cf-type-' + k, 'cfType', k, CTYPES[k].label, t === k); }).join('') + '</div></div>';
     }
+    if (!pgl) h += tkPicker(f);
     var tl = TITLE_LABEL[t];
     h += '<div class="field"><label for="cf-title">' + esc(tl[0]) + '</label><input id="cf-title" type="text" maxlength="150" data-cf="title" value="' + esc(f.title) + '" placeholder="' + esc(tl[1]) + '"></div>';
     var needRole = pgl || ROLE_REQUIRED.indexOf(t) >= 0, ro = ROLE_OPTS[t] || [];
@@ -2427,6 +2525,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
       var dl = t === 'HASIL' ? 'Kesan atau manfaat (satu ayat)' : t === 'LAIN' ? 'Butiran (pilihan)' : 'Catatan (pilihan)';
       h += '<div class="field"><label for="cf-detail">' + esc(dl) + '</label><input id="cf-detail" type="text" maxlength="300" data-cf="detail" value="' + esc(f.detail) + '"></div>';
       h += '<div class="field"><label for="cf-link">Pautan bukti (pilihan)</label><input id="cf-link" type="text" inputmode="url" maxlength="300" data-cf="link" value="' + esc(f.link) + '" placeholder="https://drive.google.com/…"><span class="hint">Contohnya pautan Google Drive (gambar), laporan program, kertas kerja dan sebagainya.</span></div>';
+      h += skuBox(f);
       var nf = f.keep.length + f.newFiles.length;
       h += '<div class="field"><span class="flabel">Fail bukti (pilihan) <small>maksimum ' + HAD_BUKTI + ' fail</small></span>' +
         f.files.map(function (x) {
@@ -2448,6 +2547,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
       h += '<div class="grid2"><div class="field"><label for="cf-from">Mula *</label><select id="cf-from" data-cf="from">' + monthChoices(f.from).map(function (k) { return opt(k, f.from); }).join('') + '</select></div>' +
         '<div class="field"><label for="cf-to">Tamat</label><select id="cf-to" data-cf="to"><option value=""' + (f.to ? '' : ' selected') + '>Masih berjalan</option>' + monthChoices(f.to).map(function (k) { return opt(k, f.to); }).join('') + '</select></div></div>';
       h += '<p class="hint" style="margin:0">Dimasukkan ke laporan setiap bulan antara Mula dan Tamat. Anda tidak perlu mengisinya semula.</p>';
+      h += skuBox(f);
     }
     $('#catTitle').textContent = (editing ? 'Kemas kini ' : 'Tambah ') + (pgl ? CTYPES[t].label.toLowerCase() : 'catatan');
     $('#catSub').textContent = 'Untuk ' + f.name + (editing ? '' : ' · pilih jenis, kemudian isi butiran.');
@@ -2477,11 +2577,13 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
   }
   function catSave() {
     if (S.catBusy || !S.cf) return;
+    if (S.cf.skuOnly || (S.cf.skuMode && !S.cf.toAkt)) { skuSave(); return; }
     var f = S.cf, err = cfValidate(f);
     if (err) { catError(err); return; }
     var pgl = CTYPES[f.type].pgl, obj = pgl
       ? { id: f.id, name: f.name, kind: f.type, title: f.title.trim(), role: roleCompose(f), level: f.levelOn ? String(f.levelOther).trim() : f.level, duties: f.duties, freq: f.type === 'BERTERUSAN' ? f.freq : '', from: f.from, to: f.to }
       : { id: f.id, name: f.name, type: f.type, title: f.title.trim(), role: roleCompose(f), level: f.levelOn ? String(f.levelOther).trim() : f.level, date: f.date, count: f.type === 'PERTANDINGAN_GURU' ? '' : String(f.count).trim(), result: f.result.trim(), detail: f.detail.trim(), link: f.link.trim() };
+    if (skuBoxOn(f)) obj.sku = { on: f.sku.on, kat: f.sku.kat || skuKatAuto(f.type), dok: f.sku.dok };
     S.catBusy = true; catError(''); $('#catBtn').disabled = true; $('#catBtn').textContent = !pgl && f.newFiles.length ? 'Memuat naik…' : 'Menyimpan…';
     if (!pgl) {
       obj.keepFiles = f.keep.slice();
@@ -2509,9 +2611,10 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
       var r = perRange(S.catPeriod), inRng = pgl ? (obj.from <= r.to && (!obj.to || obj.to >= r.from)) : (obj.date.slice(0, 7) >= r.from && obj.date.slice(0, 7) <= r.to);
       if (!inRng) S.catPeriod = pgl ? obj.from : obj.date.slice(0, 7);
       S.catConfirm = null;
+      var keSku = !!(obj.sku && obj.sku.on);
       closeCat();
       render();
-      toast('Disimpan. Dimasukkan ke laporan ' + perRange(S.catPeriod).label + '.');
+      toast(S.page === 'sku' && keSku ? 'Disimpan dalam Rekod SKU dan Aktiviti Individu.' : 'Disimpan. Dimasukkan ke laporan ' + perRange(S.catPeriod).label + (keSku ? ' dan Rekod SKU.' : '.'));
     }, function (e) {
       S.catBusy = false;
       $('#catBtn').disabled = false; $('#catBtn').textContent = f.id ? 'Simpan perubahan' : 'Simpan';
@@ -3047,7 +3150,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
 
   // ---------- telefon: menu bawah dan menu "Lagi"
   var BNAV = [['dashboard', 'Utama'], ['records', 'Rekod'], ['calendar', 'Kalendar'], ['tugasan', 'Tugasan']];
-  var MORE = ['form', 'takwim', 'holidays', 'leave', 'catatan'];
+  var MORE = ['form', 'takwim', 'holidays', 'leave', 'catatan', 'sku'];
   function navIcon(page) { var n = document.querySelector('.side .navbtn[data-page="' + page + '"] svg'); return n ? n.outerHTML : ''; }
   var ICON_MORE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="16" cy="12" r=".9" fill="currentColor"/></svg>';
   function buildBnav() {
@@ -3075,7 +3178,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     var ic = function (d) { return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
     $('#moreBody').innerHTML =
       item('go', 'form', 'Rekod Baharu') + item('go', 'takwim', 'Takwim KMB') + item('go', 'holidays', 'Cuti Umum') +
-      (bakiAktif() ? item('go', 'leave', 'Baki Cuti') : '') + item('go', 'catatan', 'Aktiviti Individu') + '<hr>' +
+      (bakiAktif() ? item('go', 'leave', 'Baki Cuti') : '') + item('go', 'catatan', 'Aktiviti Individu') + item('go', 'sku', 'Rekod SKU') + '<hr>' +
       item('openWho', '', S.me ? 'Tukar nama' : 'Pilih nama anda', S.me || '', ic('<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/>')) +
       item('refresh', '', 'Muat semula', ($('#syncLabel') || {}).textContent || '', ic('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>')) +
       (S.admin ? item('exitAdmin', '', 'Keluar mod penyelaras', '', ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>'))
@@ -3112,6 +3215,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
       : S.page === 'leave' ? viewLeave()
       : S.page === 'catatan' ? viewCatatan()
       : S.page === 'tugasan' ? viewTugasan()
+      : S.page === 'sku' ? viewSku()
       : viewForm();
     if (S.page === 'records') {
       $('#catFilter').value = S.catFilter; $('#recMonth').value = S.recMonth;
@@ -3135,6 +3239,319 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+  }
+
+
+  // ---------- Takwim KMB: acara daripada app KMB Calendar (dibaca sahaja)
+  var TAKWIM_API = 'https://script.google.com/macros/s/AKfycbwbbz_Qqtczs1J5zKFgxR2GMOeqfeuzKcAsV0c4g181nTxs8vuvaQrlizHEGf8NRnOQCA/exec';
+  var TK_KEY = 'jejak-jss:takwim', KMB_KEY = 'jejak-jss:kmb';
+  var TK = { ev: [], minggu: [], kat: {}, at: 0, loading: false };
+  S.kmbShow = store.get(KMB_KEY) !== '0';
+  function tkApply(d) {
+    if (!d || !Array.isArray(d.acara)) return false;
+    var kat = {};
+    (d.kategori || []).forEach(function (k) { if (k && k.kod) kat[String(k.kod)] = { nama: String(k.nama || k.kod), warna: /^#[0-9a-f]{3,8}$/i.test(k.warna || '') ? k.warna : '#8A6CC0' }; });
+    TK.kat = kat;
+    TK.ev = d.acara.filter(function (e) { return e && ISO.test(e.mula || '') && e.tajuk; }).map(function (e) {
+      return { d: e.mula, e: ISO.test(e.tamat || '') && e.tamat >= e.mula ? e.tamat : e.mula, t: String(e.tajuk).replace(/\s+/g, ' ').trim().slice(0, 150), k: String(e.kat || '') };
+    }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.t < b.t ? -1 : 1; });
+    TK.minggu = (d.minggu || []).filter(function (w) { return w && ISO.test(w.mula || ''); }).map(function (w) { return { d: w.mula, w: String(w.minggu || ''), p: String(w.putaran || '') }; });
+    return true;
+  }
+  (function () { try { var c = JSON.parse(store.get(TK_KEY) || 'null'); if (c && c.d && tkApply(c.d)) TK.at = Number(c.at) || 0; } catch (e) {} })();
+  function loadTakwim() {
+    if (TK.loading || (TK.at && Date.now() - TK.at < 6 * 3600 * 1000) || typeof fetch !== 'function') return;
+    TK.loading = true;
+    fetch(TAKWIM_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'muatData', args: [] }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        TK.loading = false;
+        var d = r && r.ok ? r.data : null;
+        if (!tkApply(d)) return;
+        TK.at = Date.now();
+        try { store.set(TK_KEY, JSON.stringify({ at: TK.at, d: { acara: d.acara, kategori: d.kategori, minggu: d.minggu } })); } catch (e) {}
+        if (S.page === 'calendar') render();
+        if (S.cf && S.cf.tkOpen) renderCat();
+      }, function () { TK.loading = false; TK.at = Date.now() - 5.5 * 3600 * 1000; });
+  }
+  function tkKat(e) { return TK.kat[e.k] || { nama: e.k === 'cuti' ? 'Cuti & Perayaan' : 'Takwim KMB', warna: '#8A6CC0' }; }
+  // Acara pada satu tarikh (cuti dalam Takwim tidak diulang jika JEJAK sudah ada cuti umum pada hari itu).
+  function tkOn(date) { return TK.ev.filter(function (e) { return date >= e.d && date <= e.e && !(e.k === 'cuti' && HOL[date]); }); }
+  function tkWeek(date) { for (var i = 0; i < TK.minggu.length; i++) if (TK.minggu[i].d === date) return 'M' + TK.minggu[i].w + (TK.minggu[i].p ? '·' + TK.minggu[i].p : ''); return ''; }
+  function skDate(d) { return Number(d.slice(8)) + ' ' + MON3[Number(d.slice(5, 7)) - 1]; }
+  function tkDayPanel(date) {
+    var k = tkOn(date);
+    if (!k.length) return '';
+    return '<div class="kmbhead">Takwim KMB · ' + k.length + ' acara</div><div class="kmblist">' + k.map(function (e) {
+      var c = tkKat(e);
+      return '<div class="kmbit" style="border-left-color:' + c.warna + '"><div class="grow"><b>' + esc(e.t) + '</b><small>' + esc(c.nama) + (e.d !== e.e ? ' · ' + esc(skDate(e.d)) + ' – ' + esc(skDate(e.e)) : '') + '</small></div>' +
+        (e.k === 'cuti' ? '' : '<button type="button" class="btn sm" data-act="tkAdd" data-val="' + TK.ev.indexOf(e) + '">+ Aktiviti/SKU</button>') + '</div>';
+    }).join('') + '</div>';
+  }
+  var TK_JENIS = { prog: 'PERTANDINGAN', hep: 'PERTANDINGAN' };
+  function tkAdd(i) {
+    var e = TK.ev[i];
+    if (!e) return;
+    if (!S.me) { openWho(); return; }
+    if (!S.admin && !peribadiBuka()) { go('catatan'); toast('Buka data peribadi dahulu untuk menambah catatan.'); return; }
+    openCat(TK_JENIS[e.k] || 'LAIN', '', { name: S.me, title: e.t, date: e.d, fromTk: { title: e.t, date: e.d } });
+  }
+  function tkPicker(f) {
+    var mon = (f.date || todayISO()).slice(0, 7), evs = TK.ev.filter(function (e) { return e.d.slice(0, 7) === mon && e.k !== 'cuti'; });
+    var h = '<div class="tkbox"><div class="tkhead"><b>Acara dalam Takwim KMB?</b><button type="button" class="btn sm" data-act="tkOpen" data-k="cf-tkopen">' + (f.tkOpen ? 'Tutup senarai' : 'Pilih dari Takwim KMB') + '</button></div>';
+    if (f.tkOpen) {
+      h += '<div class="tklist">' + (evs.length ? evs.map(function (e) {
+        var c = tkKat(e);
+        return '<button type="button" class="tkit" data-act="tkPick" data-val="' + TK.ev.indexOf(e) + '" style="border-left-color:' + c.warna + '"><span class="d">' + esc(skDate(e.d)) + '</span><span><b>' + esc(e.t) + '</b><small>' + esc(c.nama) + '</small></span></button>';
+      }).join('') : '<div class="hint">' + (TK.loading || !TK.at ? 'Memuatkan Takwim KMB…' : 'Tiada acara Takwim pada ' + esc(monthLabel(mon)) + '. Tukar tarikh catatan untuk melihat bulan lain.') + '</div>') + '</div>';
+    }
+    if (f.fromTk) {
+      h += f.fromTk.date > todayISO()
+        ? '<div class="tknote warn"><span aria-hidden="true">⚠️</span><span><b>Acara ini belum berlangsung.</b> Tarikh dalam Takwim KMB mungkin berubah, dan rekod ini tidak akan dikemas kini sendiri. Semak semula tarikh selepas acara.</span></div>'
+        : '<div class="tknote"><span aria-hidden="true">ℹ️</span><span>Disalin daripada Takwim KMB: <b>' + esc(f.fromTk.title) + '</b> (' + esc(skDate(f.fromTk.date)) + '). Tambah peranan, peringkat dan bukti anda.</span></div>';
+    }
+    return h + '</div>';
+  }
+
+  // ---------- Rekod SKU (peribadi: pensyarah sendiri sahaja)
+  var SKU_KAT = { PDP: ['Pengajaran & Pembelajaran', '#1F5FAE'], PENT: ['Pentaksiran & Peperiksaan', '#C2720C'], URUS: ['Pengurusan & Pentadbiran', '#5B6983'],
+    INOV: ['Inovasi & Digitalisasi', '#7A55B8'], PELAJAR: ['Pembangunan & Pencapaian Pelajar', '#2A9174'], PRO: ['Pembangunan Profesional', '#0E8A9A'],
+    ORG: ['Sumbangan Organisasi & Komuniti', '#B3222B'], ANUG: ['Anugerah & Pengiktirafan', '#A07A00'] };
+  var SKU_KAT_ORDER = ['PDP', 'PENT', 'URUS', 'INOV', 'PELAJAR', 'PRO', 'ORG', 'ANUG'];
+  var SKU_DOK = { LENGKAP: 'Lengkap', SEBAHAGIAN: 'Sebahagian', BELUM: 'Belum' };
+  var SKU_MAP = { PERTANDINGAN: 'PELAJAR', PERTANDINGAN_GURU: 'ANUG', KURSUS: 'PRO', HASIL: 'INOV', LAIN: 'ORG', JK: 'URUS', BERTERUSAN: 'ORG' };
+  var ABAI_KEY = 'jejak-jss:sku-abai';
+  function skuKatAuto(type) { return SKU_MAP[type] || 'ORG'; }
+  function skuYear() { return S.skuYear || todayISO().slice(0, 4); }
+  function skuBoxOn(f) { return skuBuka() && f.name === S.me; }
+  function aktToggle(f) {
+    return '<div class="skubox akt"><label class="chk" style="margin:0"><input type="checkbox" id="cf-toakt" data-k="cf-toakt"' + (f.toAkt ? ' checked' : '') + '><span><b>Masukkan juga dalam Aktiviti Individu</b> · dipaparkan dalam laporan bulanan untuk KJ</span></label>' +
+      (f.toAkt ? '' : '<p class="hint" style="margin:0">Rekod ini sulit: hanya dalam Rekod SKU anda, tidak dilihat penyelaras dan tidak masuk laporan KJ.</p>') + '</div>';
+  }
+  function skuBox(f) {
+    if (!skuBoxOn(f)) return '';
+    var sk = f.sku.kat || skuKatAuto(f.type);
+    return '<div class="skubox"><label class="chk" style="margin:0"><input type="checkbox" id="cf-skuon" data-k="cf-skuon"' + (f.sku.on ? ' checked' : '') + '><span><b>Masukkan dalam Rekod SKU</b> · catatan ini juga dipaparkan di menu Rekod SKU</span></label>' +
+      (f.sku.on ? skuFields(sk, f.sku.dok, !f.sku.kat) : '') + '</div>';
+  }
+  function skuFields(sk, dok, auto) {
+    return '<div class="row"><label for="cf-skukat" class="flabel" style="margin:0">Kategori SKU</label><select id="cf-skukat">' + SKU_KAT_ORDER.map(function (k) { return '<option value="' + k + '"' + (k === sk ? ' selected' : '') + '>' + esc(SKU_KAT[k][0]) + '</option>'; }).join('') + '</select>' +
+      (auto ? '<span class="hint">Dipadankan automatik daripada jenis catatan</span>' : '') + '</div>' +
+      '<div class="row"><span class="flabel" style="margin:0">Dokumen sokongan</span><div class="seg">' + ['LENGKAP', 'SEBAHAGIAN', 'BELUM'].map(function (x) { return choice('cf-dok-' + x, 'cfDok', x, SKU_DOK[x], (dok || 'BELUM') === x); }).join('') + '</div></div>';
+  }
+  // Borang rekod SKU sahaja (tidak masuk Aktiviti Individu).
+  function renderSkuOnly(focusKey) {
+    var f = S.cf, editing = !!f.id;
+    var h = (f.skuMode && !editing ? aktToggle(f) : '') + tkPicker(f);
+    h += '<div class="field"><label for="cf-title">Nama aktiviti / pencapaian *</label><input id="cf-title" type="text" maxlength="150" data-cf="title" value="' + esc(f.title) + '" placeholder="cth: Bengkel penulisan soalan peperiksaan"></div>';
+    h += '<div class="grid2"><div class="field"><label for="cf-date">Tarikh *</label><input id="cf-date" type="date" data-cf="date" value="' + esc(f.date) + '"></div>' +
+      '<div class="field"><label for="cf-role-other">Peranan</label><input id="cf-role-other" type="text" maxlength="120" data-cf="roleOther" value="' + esc(f.roleOther) + '" placeholder="cth: Penceramah, Peserta, AJK"></div></div>';
+    h += '<div class="field"><span class="flabel">Peringkat</span><div class="seg">' + LEVELS.concat([LEVEL_LAIN]).map(function (x) { return choice('cf-cfLevel-' + x, 'cfLevel', x, x, (f.levelOn ? LEVEL_LAIN : f.level) === x); }).join('') + '</div>' +
+      '<input id="cf-level-other" type="text" maxlength="40" data-cf="levelOther" value="' + esc(f.levelOther) + '" placeholder="Taip peringkat, contohnya Daerah" aria-label="Peringkat lain"' + (f.levelOn ? '' : ' hidden') + '></div>';
+    h += '<div class="field"><label for="cf-detail">Catatan (pilihan)</label><input id="cf-detail" type="text" maxlength="300" data-cf="detail" value="' + esc(f.detail) + '"></div>';
+    h += '<div class="field"><label for="cf-link">Pautan bukti (pilihan)</label><input id="cf-link" type="text" inputmode="url" maxlength="300" data-cf="link" value="' + esc(f.link) + '" placeholder="https://drive.google.com/…"><span class="hint">Contohnya folder Google Drive berisi gambar, sijil atau laporan.</span></div>';
+    h += '<div class="skubox">' + skuFields(f.sku.kat || 'ORG', f.sku.dok, false) + '</div>';
+    $('#catTitle').textContent = editing ? 'Kemas kini rekod SKU' : 'Tambah rekod SKU';
+    $('#catSub').textContent = 'Untuk ' + f.name + ' · rekod sulit, hanya anda boleh melihatnya.';
+    $('#catBody').innerHTML = h;
+    $('#catBtn').disabled = S.catBusy; $('#catBtn').textContent = S.catBusy ? 'Menyimpan…' : (editing ? 'Simpan perubahan' : 'Simpan');
+    if (focusKey) { var el = document.querySelector('#catBody [data-k="' + (window.CSS && CSS.escape ? CSS.escape(focusKey) : focusKey) + '"]'); if (el) el.focus({ preventScroll: true }); }
+  }
+  function skuSave() {
+    var f = S.cf;
+    if (!f.title.trim()) { catError('Isi nama aktiviti atau pencapaian.'); return; }
+    if (!ISO.test(f.date || '')) { catError('Pilih tarikh.'); return; }
+    if (f.levelOn && !String(f.levelOther || '').trim()) { catError('Taip peringkat, atau pilih salah satu peringkat.'); return; }
+    if (f.link.trim() && !LINK_RE.test(f.link.trim())) { catError('Pautan bukti mesti bermula dengan http:// atau https://.'); return; }
+    var obj = { id: f.id, title: f.title.trim(), date: f.date, kat: f.sku.kat || 'ORG', dok: f.sku.dok || 'BELUM', role: String(f.roleOther || '').trim(),
+      level: f.levelOn ? String(f.levelOther).trim() : f.level, link: f.link.trim(), detail: f.detail.trim() };
+    S.catBusy = true; catError(''); $('#catBtn').disabled = true; $('#catBtn').textContent = 'Menyimpan…';
+    call('simpanSku', [auth(), obj], function (d) {
+      S.catBusy = false;
+      applyData(d, ++S.seq);
+      if (obj.date.slice(0, 4) !== skuYear() && S.page === 'sku') S.skuYear = obj.date.slice(0, 4);
+      closeCat(); render();
+      toast('Disimpan dalam Rekod SKU.');
+    }, function (e) {
+      S.catBusy = false; $('#catBtn').disabled = false; $('#catBtn').textContent = f.id ? 'Simpan perubahan' : 'Simpan';
+      var c = codeOf(e);
+      if (isAuthCode(c)) { closeCat(); handleAuth(c); return; }
+      if (isAksesCode(c)) { closeCat(); S.skuAkses = c.slice(6); render(); toast(message(c)); return; }
+      catError(message(c));
+    });
+  }
+  function skuOpenNew(suggKey) {
+    if (!skuBuka()) return;
+    var pre = { name: S.me, skuMode: true }, type = 'PERTANDINGAN';
+    if (suggKey) {
+      var r = S.rows.filter(function (x) { return x.id === suggKey; })[0];
+      if (!r) return;
+      pre.title = r.activity || r.sub; pre.date = r.start;
+      type = /kursus|bengkel|latihan|seminar/i.test(r.sub + ' ' + r.activity) ? 'KURSUS' : 'LAIN';
+    } else {
+      var y = skuYear(); pre.date = todayISO().slice(0, 4) === y ? todayISO() : y + '-01-01';
+    }
+    openCat(type, '', pre);
+  }
+  function skuEdit(key) {
+    var kind = key.charAt(0), id = key.slice(2);
+    if (kind === 'S') {
+      var x = SKU.filter(function (z) { return z.id === id && z.src === 'SKU'; })[0];
+      if (!x) return;
+      var f = cfBase('LAIN', S.me);
+      f.skuOnly = true; f.id = x.id; f.title = x.title; f.date = x.date; f.roleOther = x.role; f.detail = x.detail; f.link = x.link;
+      if (x.level && LEVELS.indexOf(x.level) >= 0) f.level = x.level; else if (x.level) { f.levelOn = true; f.levelOther = x.level; }
+      f.sku = { on: true, kat: x.kat || 'ORG', dok: x.dok };
+      S.cf = f; catError(''); catReturn = document.activeElement; renderCat(); $('#catSheet').hidden = false;
+      var t0 = $('#cf-title'); if (t0) t0.focus({ preventScroll: true });
+      return;
+    }
+    var c = kind === 'C' ? CTN.filter(function (z) { return z.id === id; })[0] : PGL.filter(function (z) { return z.id === id; })[0];
+    if (c) openCat(kind === 'C' ? c.type : c.kind, c.id);
+  }
+  function skuDelete(id, btn) {
+    btn.disabled = true;
+    call('padamSku', [auth(), id], function (d) { S.skuConfirm = null; applyData(d, ++S.seq); render(); toast('Rekod SKU dipadam'); }, function (e) {
+      btn.disabled = false; var c = codeOf(e);
+      if (isAuthCode(c)) { handleAuth(c); return; }
+      toast(message(c));
+    });
+  }
+  function skuAbaiList() { try { var a = JSON.parse(store.get(ABAI_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function skuAbai(id) { var a = skuAbaiList(); if (a.indexOf(id) < 0) a.push(id); store.set(ABAI_KEY, JSON.stringify(a.slice(-300))); render(); }
+  // Semua rekod SKU tahun y: catatan & penglibatan Aktiviti Individu (kecuali yang dikeluarkan dari SKU) + rekod SKU sahaja.
+  function skuItems(y) {
+    var me = S.me, out = [];
+    CTN.forEach(function (c) {
+      if (c.name !== me || c.date.slice(0, 4) !== y) return;
+      var m = SKUREF[c.id]; if (m && !m.on) return;
+      out.push({ key: 'C:' + c.id, src: 'C', title: c.title, date: c.date, dateLbl: skDate(c.date), role: c.role, level: c.level, kat: (m && m.kat) || skuKatAuto(c.type),
+        dok: m ? m.dok : 'BELUM', link: c.link || (c.files[0] ? c.files[0].url : ''), nb: (c.link ? 1 : 0) + c.files.length, needBukti: true, detail: c.detail, result: c.result });
+    });
+    PGL.forEach(function (g) {
+      if (g.name !== me || g.from.slice(0, 4) > y || (g.to && g.to.slice(0, 4) < y)) return;
+      var m = SKUREF[g.id]; if (m && !m.on) return;
+      var a = g.from.slice(0, 4) === y ? g.from : y + '-01', z = !g.to || g.to.slice(0, 4) > y ? '' : g.to;
+      out.push({ key: 'P:' + g.id, src: 'P', title: g.title, date: a + '-01', dateLbl: MON3[Number(a.slice(5)) - 1] + (z ? '–' + MON3[Number(z.slice(5)) - 1] : ' →'), role: g.role, level: g.level,
+        kat: (m && m.kat) || skuKatAuto(g.kind), dok: m ? m.dok : 'BELUM', link: '', nb: 0, needBukti: false, detail: (g.duties || '').split('\n').filter(Boolean).join('; ') });
+    });
+    SKU.forEach(function (x) {
+      if (x.src !== 'SKU' || x.date.slice(0, 4) !== y) return;
+      out.push({ key: 'S:' + x.id, src: 'S', id: x.id, title: x.title, date: x.date, dateLbl: skDate(x.date), role: x.role, level: x.level, kat: x.kat || 'ORG', dok: x.dok,
+        link: x.link, nb: x.link ? 1 : 0, needBukti: true, detail: x.detail });
+    });
+    return out.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : a.title < b.title ? -1 : 1; });
+  }
+  function skuMiss(r) {
+    var m = [];
+    if (!r.role) m.push('peranan');
+    if (!r.level) m.push('peringkat');
+    if (r.needBukti && !r.nb) m.push('bukti');
+    if (r.dok !== 'LENGKAP') m.push('dokumen sokongan');
+    return m;
+  }
+  function skuMax(r) { return r.needBukti ? 4 : 3; }
+  function skuCard(dot, label, num, cap) {
+    return '<div class="card" style="--cardc:' + dot + '"><span class="lab"><span class="dot" style="background:' + dot + '"></span>' + esc(label) + '</span><span class="num">' + num + '</span><span class="cap">' + esc(cap) + '</span></div>';
+  }
+  function skuSuggestions(y, rows) {
+    var abai = skuAbaiList(), norm = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var have = {}; rows.forEach(function (r) { have[r.date + '|' + norm(r.title)] = 1; });
+    SKU.concat(CTN).forEach(function (r) { if (r.date) have[r.date + '|' + norm(r.title)] = 1; });
+    return S.rows.filter(function (x) {
+      return x.name === S.me && x.category === 'TUGAS_RASMI' && x.start.slice(0, 4) === y && x.start <= todayISO() && abai.indexOf(x.id) < 0 && !have[x.start + '|' + norm(x.activity || x.sub)];
+    }).sort(function (a, b) { return a.start < b.start ? 1 : -1; }).slice(0, 5);
+  }
+  function viewSku() {
+    var y = skuYear();
+    var head = heading('Rekod SKU', 'Kumpul pencapaian dan bukti Sasaran Kerja Utama anda sepanjang tahun',
+      skuBuka() ? '<div class="actions"><button type="button" class="btn share" data-act="skuPdf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>Dokumen sokongan (PDF)</span></button>' +
+        '<button type="button" class="btn primary" data-act="skuNew">+ Tambah rekod SKU</button></div>' : '');
+    if (!skuBuka()) return '<div class="stack">' + head + lockPanel('sku') + '</div>';
+    var rows = skuItems(y), inc = rows.filter(function (r) { return skuMiss(r).length; }), dokOk = rows.filter(function (r) { return r.dok === 'LENGKAP'; }).length;
+    var cards = '<div class="skuk">' + skuCard('#1F5FAE', 'Rekod ' + y, rows.length, 'Semua kategori') + skuCard('#2A9174', 'Lengkap', rows.length - inc.length, 'Sedia untuk penilaian') +
+      skuCard('#C2720C', 'Perlu dilengkapkan', inc.length, 'Ada maklumat tertinggal') + skuCard('#7A55B8', 'Bukti sedia', (rows.length ? Math.round(dokOk / rows.length * 100) : 0) + '%', 'Dokumen sokongan lengkap') + '</div>';
+    var sug = skuSuggestions(y, rows);
+    var sugP = sug.length ? '<section class="panel"><h2>Cadangan daripada Tugas Rasmi</h2><p class="hint" style="margin:-6px 0 0">Tugas rasmi yang anda rekod dalam JEJAK tetapi belum ada dalam SKU. Tekan untuk salin, kemudian lengkapkan peranan dan bukti.</p>' +
+      sug.map(function (x) { return '<div class="sugg"><div class="grow"><b>' + esc(x.activity || x.sub) + (x.place ? ' · ' + esc(x.place) : '') + '</b><span>' + esc(skDate(x.start)) + (x.end !== x.start ? ' – ' + esc(skDate(x.end)) : '') + ' · Tugas Rasmi ' + esc(x.sub) + '</span></div>' +
+        '<div class="acts"><button type="button" class="btn sm" data-act="skuAbai" data-val="' + esc(x.id) + '">Abaikan</button><button type="button" class="btn sm" data-act="skuSugg" data-val="' + esc(x.id) + '">+ Masukkan ke SKU</button></div></div>'; }).join('') + '</section>' : '';
+    var kats = SKU_KAT_ORDER.filter(function (k) { return rows.some(function (r) { return r.kat === k; }); });
+    if (S.skuKat !== 'ALL' && kats.indexOf(S.skuKat) < 0) S.skuKat = 'ALL';
+    var fil = rows.length ? '<div class="skufil"><button type="button" data-act="skuKat" data-val="ALL" aria-pressed="' + (S.skuKat === 'ALL') + '">Semua · ' + rows.length + '</button>' + kats.map(function (k) {
+      return '<button type="button" data-act="skuKat" data-val="' + k + '" aria-pressed="' + (S.skuKat === k) + '">' + esc(SKU_KAT[k][0]) + ' · ' + rows.filter(function (r) { return r.kat === k; }).length + '</button>';
+    }).join('') + '</div>' : '';
+    var shown = rows.filter(function (r) { return S.skuKat === 'ALL' || r.kat === S.skuKat; });
+    var list = shown.map(function (r) {
+      var m = skuMiss(r), mx = skuMax(r), sc = mx - m.length;
+      return '<div class="skur"><div class="sd">' + esc(r.dateLbl) + '</div>' +
+        '<div><h3>' + esc(r.title) + '</h3><div class="meta"><span class="skc"><i class="dot" style="background:' + SKU_KAT[r.kat][1] + '"></i>' + esc(SKU_KAT[r.kat][0]) + '</span>' +
+          (r.role || r.level ? '<span>' + esc([r.role, r.level && ('Peringkat ' + r.level)].filter(Boolean).join(' · ')) + '</span>' : '') +
+          (r.src === 'S' ? '<span class="skc priv">SKU sahaja</span>' : '<span class="skc src">Aktiviti Individu</span>') + '</div>' +
+        '<div class="meta" style="margin-top:6px">' + (m.length ? m.map(function (x) { return '<span class="skc miss">Tiada ' + esc(x) + '</span>'; }).join('') : '<span class="skc ok">✓ Lengkap</span>') +
+          (r.link ? '<a class="link" href="' + esc(r.link) + '" target="_blank" rel="noopener">Lihat bukti</a>' : '') + '</div>' +
+          (S.skuConfirm === r.key ? '<div class="confirm" role="alert" style="margin-top:8px"><span>Padam rekod SKU ini?</span><button type="button" class="btn danger" data-act="skuDelYes" data-val="' + esc(r.id) + '">Ya, padam</button><button type="button" class="link" data-act="skuDelNo">Batal</button></div>' : '') + '</div>' +
+        '<div class="sks"><span class="skbar" title="' + sc + ' daripada ' + mx + '"><i style="width:' + (sc / mx * 100) + '%;background:' + (m.length ? '#D9952B' : '#2A9174') + '"></i></span>' +
+          '<span style="display:flex;gap:6px">' + (r.src === 'S' ? '<button type="button" class="btn sm" data-act="skuDel" data-val="' + esc(r.key) + '" aria-label="Padam">Padam</button>' : '') +
+          '<button type="button" class="btn sm" data-act="skuEdit" data-val="' + esc(r.key) + '">' + (m.length ? 'Lengkapkan' : 'Kemas kini') + '</button></span></div></div>';
+    }).join('');
+    var nav = '<div class="monthnav"><button type="button" class="iconbtn" data-act="skuPrev" data-k="skuPrev" aria-label="Tahun sebelumnya">‹</button><h2>' + y + '</h2><button type="button" class="iconbtn" data-act="skuNext" data-k="skuNext" aria-label="Tahun seterusnya">›</button></div>';
+    return '<div class="stack">' + head + nav + cards + sugP +
+      '<section class="panel"><h2 style="margin:0">Rekod SKU ' + y + '</h2>' + fil + '<div>' +
+        (list || '<div class="empty">' + (rows.length ? 'Tiada rekod dalam kategori ini.' : 'Belum ada rekod SKU untuk ' + y + '. Catatan dalam Aktiviti Individu akan masuk ke sini secara automatik, atau tekan "+ Tambah rekod SKU".') + '</div>') +
+      '</div><p class="hint" style="margin:0">Rekod bertanda <b>Aktiviti Individu</b> juga dalam laporan bulanan KJ. Rekod <b>SKU sahaja</b> sulit untuk anda. Penyelaras tidak dapat membuka menu ini.</p></section></div>';
+  }
+  function skuGroups(y) {
+    var rows = skuItems(y);
+    return { rows: rows, groups: SKU_KAT_ORDER.map(function (k) { return { k: k, rows: rows.filter(function (r) { return r.kat === k; }).reverse() }; }).filter(function (g) { return g.rows.length; }) };
+  }
+  function skuStats(rows) {
+    var inc = rows.filter(function (r) { return skuMiss(r).length; }).length, dok = rows.filter(function (r) { return r.dok === 'LENGKAP'; }).length;
+    return [['Rekod', rows.length], ['Lengkap', rows.length - inc], ['Perlu dilengkapkan', inc], ['Dokumen sokongan sedia', (rows.length ? Math.round(dok / rows.length * 100) : 0) + '%']];
+  }
+  function skuRow(r) {
+    return [r.dateLbl, r.title + (r.detail ? '\n' + r.detail : '') + (r.result ? '\nKeputusan: ' + r.result : ''), [r.role, r.level && ('Peringkat ' + r.level)].filter(Boolean).join('\n') || '-',
+      r.link || (r.nb ? r.nb + ' fail' : '-'), SKU_DOK[r.dok]];
+  }
+  var SKU_HEAD = ['Tarikh', 'Aktiviti / pencapaian', 'Peranan / peringkat', 'Bukti', 'Dokumen'];
+  function skuFile(y) { return 'Rekod_SKU_' + S.me.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') + '_' + y; }
+  function buildSkuPdf(y) {
+    var g = skuGroups(y), JsPDF = window.jspdf.jsPDF, stamp = reportStamp();
+    var doc = new JsPDF({ unit: 'pt', format: 'a4', orientation: 'portrait' });
+    var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 40;
+    var common = { margin: { left: M, right: M, top: 50, bottom: 50 }, theme: 'grid', rowPageBreak: 'avoid',
+      styles: { font: 'helvetica', fontSize: 8.5, cellPadding: 5, textColor: [14, 27, 51], lineColor: [220, 227, 238], lineWidth: 0.5, valign: 'top', overflow: 'linebreak' },
+      headStyles: { fillColor: [15, 34, 71], textColor: [255, 255, 255], fontStyle: 'bold' },
+      columnStyles: { 0: { cellWidth: 52 }, 1: { cellWidth: 210 }, 2: { cellWidth: 105 }, 3: { cellWidth: 92 }, 4: { cellWidth: 56 } } };
+    pdfHeader(doc, M, 'Dokumen Sokongan SKU ' + y, S.me, (STAFF_UNITS[S.me] ? STAFF_UNITS[S.me] + '  |  ' : '') + 'Sasaran Kerja Utama');
+    var y0 = pdfStatStrip(doc, M, 98, skuStats(g.rows));
+    if (!g.groups.length) { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(94, 93, 89); doc.text('Tiada rekod SKU untuk ' + y + '.', M, y0 + 8); }
+    g.groups.forEach(function (gr) {
+      if (y0 > H - 130) { doc.addPage(); y0 = 56; }
+      doc.setFillColor(179, 34, 43); doc.rect(M, y0 - 9, 3, 12, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(14, 27, 51);
+      doc.text(SKU_KAT[gr.k][0] + ' (' + gr.rows.length + ')', M + 9, y0);
+      doc.autoTable(Object.assign({}, common, { startY: y0 + 7, head: [SKU_HEAD], body: gr.rows.map(skuRow) }));
+      y0 = doc.lastAutoTable.finalY + 22;
+    });
+    var total = doc.internal.getNumberOfPages();
+    for (var p = 1; p <= total; p++) {
+      doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(135, 134, 127);
+      doc.text(stamp, M, H - 22); doc.text('Halaman ' + p + ' / ' + total, W - M, H - 22, { align: 'right' });
+    }
+    doc.save(skuFile(y) + '.pdf');
+    return 'SKU ' + y;
+  }
+  function renderPrintSku(y) {
+    var g = skuGroups(y), crest = $('.crest');
+    var table = function (rows) { return '<table class="pr-ind"><thead><tr>' + SKU_HEAD.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr>' + skuRow(r).map(function (c) { return '<td>' + esc(c).replace(/\n/g, '<br>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>'; };
+    $('#printReport').innerHTML = '<div class="pr-head">' + (crest ? '<img src="' + crest.src + '" alt="">' : '') + '<div><div class="pr-org">KOLEJ MARA BANTING | JABATAN SAINS SOSIAL</div><div class="pr-title">Dokumen Sokongan SKU ' + esc(y) + '</div>' +
+      '<div class="pr-name">' + esc(S.me) + '</div><div class="pr-period">' + esc((STAFF_UNITS[S.me] ? STAFF_UNITS[S.me] + ' | ' : '') + 'Sasaran Kerja Utama') + '</div></div></div>' +
+      '<div class="pr-stats">' + skuStats(g.rows).map(function (s) { return '<div><span>' + esc(s[0]) + '</span><b>' + esc(String(s[1])) + '</b></div>'; }).join('') + '</div>' +
+      (g.groups.length ? g.groups.map(function (gr) { return '<div class="pr-h2">' + esc(SKU_KAT[gr.k][0]) + ' (' + gr.rows.length + ')</div>' + table(gr.rows); }).join('') : '<p>Tiada rekod SKU untuk ' + esc(y) + '.</p>') +
+      '<p class="pr-foot">' + esc(reportStamp()) + '</p>';
+    document.title = skuFile(y);
+    return 'SKU ' + y;
   }
 
   // Takwim KMB: app KMB Calendar dipaparkan terus di dalam JEJAK.
@@ -3894,7 +4311,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
   }
   var pdfReturn = null;
   function openPdfSheet(monthKey, person, kind) {
-    var label = kind === 'catatan' ? renderPrintCatatan(monthKey, person) : renderPrintReport(monthKey, person);
+    var label = kind === 'sku' ? renderPrintSku(monthKey) : kind === 'catatan' ? renderPrintCatatan(monthKey, person) : renderPrintReport(monthKey, person);
     $('#pdfSub').textContent = 'Laporan ' + label + ' sedia untuk disimpan.';
     pdfReturn = document.activeElement;
     $('#pdfSheet').hidden = false;
@@ -4005,7 +4422,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
         if (b.dataset.busy) break;
         b.dataset.busy = '1';
         withPdf(function () {
-          var per = S.pdfKind === 'catatan' ? buildCatatanPdf(S.pdfPer, S.pdfWho) : buildPdf(S.recMonth, S.person);
+          var per = S.pdfKind === 'sku' ? buildSkuPdf(S.pdfPer) : S.pdfKind === 'catatan' ? buildCatatanPdf(S.pdfPer, S.pdfWho) : buildPdf(S.recMonth, S.person);
           toast('Muat turun laporan ' + per + ' dimulakan');
         }, function () {
           toast('Muat turun gagal. Cuba Buka paparan cetak.');
@@ -4126,6 +4543,31 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
         else { catError('Had 3 fail. Batalkan satu fail baharu dahulu.'); break; }
         catError(''); renderCat(k); break;
       case 'cfFileDrop': if (!S.cf) break; S.cf.newFiles.splice(Number(val), 1); catError(''); renderCat(); break;
+      case 'tkOpen': if (S.cf) { S.cf.tkOpen = !S.cf.tkOpen; loadTakwim(); renderCat('cf-tkopen'); } break;
+      case 'tkPick': if (S.cf) { var tev = TK.ev[Number(val)]; if (tev) { S.cf.title = tev.t; S.cf.date = tev.d; S.cf.from = tev.d.slice(0, 7); S.cf.fromTk = { title: tev.t, date: tev.d }; S.cf.tkOpen = false; renderCat('cf-title'); } } break;
+      case 'tkAdd': tkAdd(Number(val)); break;
+      case 'cfDok': if (S.cf) { S.cf.sku.dok = val; renderCat(k); } break;
+      case 'skuNew': skuOpenNew(null); break;
+      case 'skuSugg': skuOpenNew(val); break;
+      case 'skuAbai': skuAbai(val); break;
+      case 'skuEdit': skuEdit(val); break;
+      case 'skuDel': S.skuConfirm = val; render(); break;
+      case 'skuDelNo': S.skuConfirm = null; render(); break;
+      case 'skuDelYes': skuDelete(val, b); break;
+      case 'skuKat': S.skuKat = val; render(); break;
+      case 'skuPrev': S.skuYear = String(Number(skuYear()) - 1); S.skuKat = 'ALL'; render(); break;
+      case 'skuNext': S.skuYear = String(Number(skuYear()) + 1); S.skuKat = 'ALL'; render(); break;
+      case 'skuPdf':
+        if (b.dataset.busy) break;
+        S.pdfKind = 'sku'; S.pdfPer = skuYear();
+        if (isPhone()) { openPdfSheet(S.pdfPer, S.me, 'sku'); loadPdfLibs().catch(function () {}); break; }
+        b.dataset.busy = '1';
+        var slbl = b.querySelector('span'), sold = slbl.textContent;
+        slbl.textContent = 'Menyediakan PDF…';
+        withPdf(function () { buildSkuPdf(S.pdfPer); toast('Dokumen sokongan SKU ' + S.pdfPer + ' dimuat turun'); },
+          function () { toast('PDF tidak dapat disediakan. Semak sambungan internet dan cuba lagi.'); },
+          function () { slbl.textContent = sold; delete b.dataset.busy; });
+        break;
       case 'cfType':
         if (!S.cf || S.cf.id) break;
         S.cf.type = val; S.cf.roles = []; S.cf.roleOther = ''; S.cf.roleOn = !(ROLE_OPTS[val] || []).length; S.cf.result = '';
@@ -4334,6 +4776,10 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
       if (ro) { ro.hidden = !t.checked; if (t.checked) ro.focus(); }
       return;
     }
+    if (t.id === 'kmbShow') { S.kmbShow = t.checked; store.set(KMB_KEY, t.checked ? '1' : '0'); render(); return; }
+    if (t.id === 'cf-skuon' && S.cf) { S.cf.sku.on = t.checked; renderCat('cf-skuon'); return; }
+    if (t.id === 'cf-skukat' && S.cf) { S.cf.sku.kat = t.value; return; }
+    if (t.id === 'cf-toakt' && S.cf) { S.cf.toAkt = t.checked; S.cf.tkOpen = false; renderCat('cf-toakt'); return; }
     if (t.id === 'catFilter') { S.catFilter = t.value; S.confirmDel = null; renderTable(); return; }
     if (t.id === 'recMonth') { S.recMonth = t.value; S.confirmDel = null; renderTable(); return; }
     if (t.id === 'personFilter') { S.person = t.value; S.confirmDel = null; renderTable(); return; }
