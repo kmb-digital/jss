@@ -797,6 +797,10 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M12 6.4l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.5l2-.3z"/><path d="M8.6 13.3L7 20.5l5-2.4 5 2.4-1.6-7.2"/></svg>
         Rekod SKU
       </button>
+      <button type="button" class="navbtn" data-act="go" data-page="peribadi">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.7-3.4 3.1-5.3 6-5.3 1.4 0 2.7.4 3.7 1.2"/><rect x="14" y="14.5" width="7" height="6" rx="1.3"/><path d="M15.7 14.5v-1.6a1.8 1.8 0 0 1 3.6 0v1.6"/></svg>
+        Tetapan Peribadi
+      </button>
     </nav>
     <div class="sidefoot">
       <span class="tagline">Keberadaan Diketahui, Urusan Dipermudah.</span>
@@ -2104,6 +2108,42 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     });
   }
 
+
+  // ---------- Tetapan Peribadi: PIN peribadi dan kelayakan cuti rehat di satu tempat
+  function pbYears() {
+    var y = Number(todayISO().slice(0, 4)), out = [];
+    [y, y + 1].forEach(function (x) { if (x >= BAKI_MULA && (x === y || Number(todayISO().slice(5, 7)) >= 10 || y + 1 === BAKI_MULA)) out.push(x); });
+    if (!out.length) out.push(BAKI_MULA);
+    return out;
+  }
+  function viewPeribadi() {
+    var head = heading('Tetapan Peribadi', 'PIN peribadi dan kelayakan cuti rehat anda');
+    if (!S.me) return '<div class="stack">' + head + lockPanel() + '</div>';
+    if (!S.admin && !peribadiBuka()) return '<div class="stack">' + head + lockPanel() + '</div>';
+    var pin = '<section class="panel formpanel"><h2>PIN peribadi</h2>' +
+      (S.admin
+        ? '<div class="note">Anda dalam mod penyelaras. Keluar mod penyelaras untuk menetapkan atau menukar PIN peribadi anda.</div>'
+        : '<p style="margin:0">' + (S.pinPeribadi ? 'Data peribadi anda kini dibuka dengan <b>PIN peribadi</b>.' : 'Data peribadi anda kini dibuka dengan <b>nombor gaji</b>.') + '</p>' +
+          '<p class="hint" style="margin:0">PIN peribadi (pilihan) membuka Aktiviti Individu, Rekod SKU dan Baki Cuti. Selepas ditetapkan, nombor gaji tidak lagi diterima. Terlupa PIN? Minta penyelaras reset.</p>' +
+          '<div class="actions"><button type="button" class="btn primary" data-act="openPin">' + (S.pinPeribadi ? 'Tukar PIN peribadi' : 'Tetapkan PIN peribadi') + '</button></div>') +
+      '</section>';
+    var ys = pbYears();
+    if (ys.indexOf(S.leaveYear) < 0) { S.leaveYear = ys[ys.length - 1]; S.leaveForm = null; }
+    var y = S.leaveYear, who = S.me;
+    if (!S.leaveForm || S.leaveForm.who !== who + '|' + y) { S.leaveForm = leaveFormFor(who, y); S.leaveForm.who = who + '|' + y; }
+    var st = leaveStat(who, y);
+    var tabs = ys.length > 1 ? '<div class="seg" role="group" aria-label="Tahun">' + ys.map(function (x) { return choice('pb-y-' + x, 'pbYear', String(x), String(x), x === y); }).join('') + '</div>' : '';
+    var cuti = '<section class="panel formpanel"><h2>Kelayakan cuti rehat</h2>' + tabs +
+      (st.set ? '<div class="lv-grid"><div><span>Kelayakan</span><b>' + fmtDays(st.ent) + '</b></div><div><span>Digunakan</span><b>' + fmtDays(st.used) + '</b></div><div class="left' + (st.left < 0 ? ' neg' : '') + '"><span>Baki</span><b>' + fmtDays(st.left) + '</b></div></div>'
+        : '<div class="note">Kelayakan ' + y + ' belum diisi.</div>') +
+      '<div class="grid2">' + leaveInput('lv-ent', 'Jumlah cuti rehat ' + y + ' (hari) *', 'entitlement', S.leaveForm.entitlement, 'Termasuk cuti yang dibawa dari tahun lepas.') + '</div>' +
+      (S.leaveErr ? '<p class="err" role="alert" id="leaveErr">' + esc(S.leaveErr) + '</p>' : '') +
+      '<div class="actions"><button type="button" class="btn primary" data-act="pbSave"' + (S.leaveBusy ? ' disabled' : '') + '>' + (S.leaveBusy ? 'Menyimpan…' : 'Simpan') + '</button>' +
+        (bakiAktif() ? '<button type="button" class="btn" data-act="go" data-page="leave">Lihat Baki Cuti</button>' : '') + '</div>' +
+      '<p class="hint" style="margin:0">Setiap rekod Cuti Rehat (CR) dalam JEJAK ditolak secara automatik' + (bakiAktif() ? '.' : ' mulai ' + BAKI_MULA + '.') + '</p></section>';
+    return '<div class="stack">' + head + pin + cuti + '</div>';
+  }
+
   // PIN peribadi (pilihan): guru menggantikan nombor gaji dengan PIN sendiri untuk membuka data peribadi.
   function pinLinkRow() {
     if (S.admin || !S.me || !peribadiBuka()) return '';
@@ -2118,7 +2158,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     $('#pinSub').textContent = 'Untuk ' + S.me + '. Pilihan sahaja.';
     var h = '<p class="hint" style="margin:0">' + (has
       ? 'Masukkan PIN baharu. PIN lama tidak lagi boleh digunakan selepas ini.'
-      : 'Selepas PIN ditetapkan, Aktiviti Individu' + (bakiAktif() ? ' dan Baki Cuti' : '') + ' dibuka dengan PIN ini dan <b>nombor gaji tidak lagi diterima</b>. Jika terlupa, minta penyelaras reset PIN anda.') + '</p>' +
+      : 'Selepas PIN ditetapkan, Aktiviti Individu, Rekod SKU' + (bakiAktif() ? ' dan Baki Cuti' : '') + ' dibuka dengan PIN ini dan <b>nombor gaji tidak lagi diterima</b>. Jika terlupa, minta penyelaras reset PIN anda.') + '</p>' +
       '<div class="field"><label for="pn-1">PIN baharu (4 hingga 8 digit)</label><input id="pn-1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"' + (S.pinBusy ? ' disabled' : '') + '></div>' +
       '<div class="field"><label for="pn-2">Masukkan semula PIN</label><input id="pn-2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"' + (S.pinBusy ? ' disabled' : '') + '></div>';
     if (has) h += '<div class="pinlink"><button type="button" class="link" data-act="pinRemove"' + (S.pinBusy ? ' disabled' : '') + '>' +
@@ -3150,7 +3190,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
 
   // ---------- telefon: menu bawah dan menu "Lagi"
   var BNAV = [['dashboard', 'Utama'], ['records', 'Rekod'], ['calendar', 'Kalendar'], ['tugasan', 'Tugasan']];
-  var MORE = ['form', 'takwim', 'holidays', 'leave', 'catatan', 'sku'];
+  var MORE = ['form', 'takwim', 'holidays', 'leave', 'catatan', 'sku', 'peribadi'];
   function navIcon(page) { var n = document.querySelector('.side .navbtn[data-page="' + page + '"] svg'); return n ? n.outerHTML : ''; }
   var ICON_MORE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="16" cy="12" r=".9" fill="currentColor"/></svg>';
   function buildBnav() {
@@ -3178,7 +3218,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
     var ic = function (d) { return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
     $('#moreBody').innerHTML =
       item('go', 'form', 'Rekod Baharu') + item('go', 'takwim', 'Takwim KMB') + item('go', 'holidays', 'Cuti Umum') +
-      (bakiAktif() ? item('go', 'leave', 'Baki Cuti') : '') + item('go', 'catatan', 'Aktiviti Individu') + item('go', 'sku', 'Rekod SKU') + '<hr>' +
+      (bakiAktif() ? item('go', 'leave', 'Baki Cuti') : '') + item('go', 'catatan', 'Aktiviti Individu') + item('go', 'sku', 'Rekod SKU') + item('go', 'peribadi', 'Tetapan Peribadi') + '<hr>' +
       item('openWho', '', S.me ? 'Tukar nama' : 'Pilih nama anda', S.me || '', ic('<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/>')) +
       item('refresh', '', 'Muat semula', ($('#syncLabel') || {}).textContent || '', ic('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>')) +
       (S.admin ? item('exitAdmin', '', 'Keluar mod penyelaras', '', ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>'))
@@ -3216,6 +3256,7 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
       : S.page === 'catatan' ? viewCatatan()
       : S.page === 'tugasan' ? viewTugasan()
       : S.page === 'sku' ? viewSku()
+      : S.page === 'peribadi' ? viewPeribadi()
       : viewForm();
     if (S.page === 'records') {
       $('#catFilter').value = S.catFilter; $('#recMonth').value = S.recMonth;
@@ -4525,6 +4566,8 @@ body:has(#gate:not([hidden])) .bnav,body:has(#gate:not([hidden])) .fab{display:n
       case 'leavePrev': if (S.leaveYear <= BAKI_MULA) break; S.leaveYear--; S.leaveForm = null; S.leaveErr = ''; renderKeep(k); break;
       case 'leaveNext': S.leaveYear++; S.leaveForm = null; S.leaveErr = ''; renderKeep(k); break;
       case 'leaveSave': leaveSave(); break;
+      case 'pbYear': S.leaveYear = Number(val); S.leaveFor = null; S.leaveForm = null; S.leaveErr = ''; renderKeep(k); break;
+      case 'pbSave': S.leaveFor = null; leaveSave(); break;
       case 'leaveFor': S.leaveFor = val; S.leaveForm = null; S.leaveErr = ''; render(); top(); var le = $('#lv-ent'); if (le) le.focus({ preventScroll: true }); break;
       case 'leaveClose': S.leaveFor = ''; S.leaveForm = null; S.leaveErr = ''; render(); break;
       case 'catPrev': case 'catNext':
